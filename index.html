@@ -1,0 +1,1820 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>知的財産権（著作権と産業財産権） - 中学校 技術科Web教材</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome 6 アイコン -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Canvas Confetti -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap');
+
+        body {
+            font-family: 'Noto Sans JP', sans-serif;
+            background-color: #f8fafc;
+            color: #0f172a;
+            user-select: none;
+            -webkit-user-select: none;
+            overflow-x: hidden;
+            line-height: 1.7;
+            touch-action: manipulation;
+        }
+
+        /* 難読漢字のふりがな（ルビ） */
+        ruby rt {
+            font-size: 0.65em;
+            color: #2563eb;
+            font-weight: 700;
+        }
+
+        /* カスタムスクロールバー */
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f5f9; }
+        ::-webkit-scrollbar-thumb { background: #94a3b8; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #2563eb; }
+
+        /* スライド遷移アニメーション */
+        .slide-container { transition: opacity 0.25s ease-in-out, transform 0.25s ease-in-out; }
+        .slide-active { opacity: 1; transform: translateY(0); }
+
+        /* SVGアニメーション */
+        @keyframes pulse-glow {
+            0%, 100% { opacity: 0.55; transform: scale(0.96); }
+            50% { opacity: 1; transform: scale(1.06); }
+        }
+        .animate-glow { transform-origin: center; animation: pulse-glow 1.8s infinite ease-in-out; }
+
+        @keyframes float-slow {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-5px); }
+        }
+        .animate-float { animation: float-slow 3s infinite ease-in-out; }
+
+        @keyframes spin-slow {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        .animate-spin-gear { transform-origin: center; animation: spin-slow 8s linear infinite; }
+
+        @keyframes flow-dash {
+            to { stroke-dashoffset: -24; }
+        }
+        .animate-flow {
+            stroke-dasharray: 8 4;
+            animation: flow-dash 0.8s linear infinite;
+        }
+
+        @keyframes pop-in {
+            0% { transform: scale(0.5); opacity: 0; }
+            70% { transform: scale(1.12); opacity: 1; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        .animate-pop { animation: pop-in 0.35s ease-out forwards; }
+
+        /* Chromebook向けスライダー */
+        input[type="range"] { height: 14px; touch-action: none; }
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: #2563eb;
+            cursor: pointer;
+            border: 3px solid #ffffff;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.35);
+        }
+
+        button, select, a { touch-action: manipulation; }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between relative bg-slate-50 text-slate-900">
+
+    <!-- ==================== 固定ヘッダー ==================== -->
+    <header class="bg-white/95 backdrop-blur border-b border-slate-200 sticky top-0 z-40 px-3 sm:px-4 pt-1 pb-2 shadow-sm">
+        <!-- 最上部右端に薄く著作権表示 -->
+        <div class="max-w-7xl mx-auto flex justify-end">
+            <span class="text-[10px] tracking-wider text-slate-400/70 font-medium select-none">© t-suzuki</span>
+        </div>
+
+        <div class="max-w-7xl mx-auto flex items-center justify-between gap-2">
+            <!-- 左：アイコンとタイトル -->
+            <div class="flex items-center space-x-2.5 min-w-0">
+                <div class="bg-blue-600 text-white p-2 rounded-xl shadow-sm flex items-center justify-center shrink-0">
+                    <i class="fa-solid fa-scale-balanced text-base sm:text-lg"></i>
+                </div>
+                <div class="min-w-0">
+                    <h1 class="text-sm sm:text-lg lg:text-xl font-black tracking-tight text-slate-900 flex items-center gap-2 truncate">
+                        <span class="truncate"><ruby>知的財産権<rt>ちてきざいさんけん</rt></ruby>（<ruby>著作権<rt>ちょさくけん</rt></ruby>と<ruby>産業財産権<rt>さんぎょうざいさんけん</rt></ruby>）</span>
+                        <span class="text-[11px] bg-blue-100 text-blue-800 border border-blue-200 px-2 py-0.5 rounded-full font-bold hidden xl:inline-block shrink-0">中学校 技術科Web教材</span>
+                    </h1>
+                </div>
+            </div>
+
+            <!-- 右上：全13スライド目次プルダウン ＆ 全画面ボタン -->
+            <div class="flex items-center space-x-1.5 shrink-0">
+                <select id="slide-select" aria-label="スライド目次" class="bg-slate-100 border border-slate-300 text-xs sm:text-sm font-bold rounded-lg px-2.5 py-1.5 text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500 cursor-pointer shadow-xs max-w-[165px] sm:max-w-[250px] md:max-w-[310px] truncate">
+                    <option value="0">1. タイトル ＆ 今日の流れ</option>
+                    <option value="1">2. 【学習目標】知的財産権とは？</option>
+                    <option value="2">3. 【著作権①】著作権の仕組みと利益のサイクル</option>
+                    <option value="3">4. 【著作権②】著作物のマーク（©と®）</option>
+                    <option value="4">5. 【なぜ学ぶ？】著作権を学ぶメリット・大切さ</option>
+                    <option value="5">6. 【体験ラボ①】身近な著作権◯×ジャッジ</option>
+                    <option value="6">7. 【著作権の侵害】犯罪としての罰則と事例</option>
+                    <option value="7">8. 【産業財産権①】スマホで見る！4つの権利図式マップ</option>
+                    <option value="8">9. 【産業財産権②】保護期間と経過年数シミュレーター</option>
+                    <option value="9">10. 【なぜ学ぶ？】産業財産権を知っていると何が得？</option>
+                    <option value="10">11. 【身近な＆有名な実例】人気商品・ゲームの知財</option>
+                    <option value="11">12. 【理解度チェック】確認4択クイズ（全4問）</option>
+                    <option value="12">13. 【まとめ】今日の学習セルフチェック ＆ 復習ゲーム</option>
+                </select>
+
+                <button id="fullscreen-btn" title="全画面表示の切替" class="bg-slate-100 hover:bg-slate-200 active:bg-slate-300 px-2.5 py-1.5 rounded-lg border border-slate-300 text-slate-700 font-bold transition flex items-center gap-1 shrink-0">
+                    <i class="fa-solid fa-expand text-xs sm:text-sm"></i>
+                    <span class="text-xs hidden sm:inline">全画面</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== メインコンテンツ領域 (全13スライド) ==================== -->
+    <main class="flex-grow max-w-6xl w-full mx-auto px-4 py-5 flex flex-col justify-center">
+
+        <!-- ===== SLIDE 01 / 13: タイトル ＆ 今日の流れ ===== -->
+        <section id="slide-0" class="slide-container hidden">
+            <div class="bg-white border border-slate-200 rounded-2xl p-6 md:p-8 shadow-md space-y-6">
+                <div class="border-b border-slate-200 pb-3 flex items-center justify-between">
+                    <span class="text-blue-600 font-bold tracking-wider text-sm md:text-base">SLIDE 01 / 13</span>
+                    <span class="bg-blue-50 text-blue-700 border border-blue-200 text-xs md:text-sm px-3 py-1 rounded-full font-bold">オリエンテーション</span>
+                </div>
+
+                <div class="grid md:grid-cols-5 gap-6 items-center py-2">
+                    <div class="md:col-span-3 space-y-3 text-center md:text-left">
+                        <div class="inline-block bg-sky-100 text-sky-900 border border-sky-300 text-xs md:text-sm font-bold px-3.5 py-1 rounded-full">
+                            情報の技術・情報モラルと知的財産の保護
+                        </div>
+                        <h2 class="text-3xl md:text-4xl font-black text-slate-900 tracking-tight leading-tight">
+                            <ruby>知的財産権<rt>ちてきざいさんけん</rt></ruby>について理解を深めよう！<br class="hidden sm:inline"><ruby>著作権<rt>ちょさくけん</rt></ruby>と<ruby>産業財産権<rt>さんぎょうざいさんけん</rt></ruby>
+                        </h2>
+                        <p class="text-slate-700 text-base md:text-lg font-medium">
+                            音楽・イラスト・動画から、スマートフォンの最新技術や有名お菓子のデザインまで。<strong><ruby>自身<rt>じしん</rt></ruby>と<ruby>他者<rt>たしゃ</rt></ruby>の作品・アイデアを守る大切なルール</strong>を学ぼう！
+                        </p>
+                    </div>
+
+                    <!-- 動くSVGアニメーション：著作権©と産業財産権®のアイデアの電球・歯車・保護シールド -->
+                    <div class="md:col-span-2 flex justify-center">
+                        <div class="bg-gradient-to-br from-blue-50 via-sky-50 to-slate-100 border-2 border-blue-300 rounded-2xl p-4 w-full max-w-xs flex flex-col items-center shadow-inner">
+                            <svg viewBox="0 0 260 165" class="w-full h-40 animate-float">
+                                <!-- 左上：著作権 © と電球 -->
+                                <rect x="10" y="14" width="76" height="62" rx="12" fill="#eff6ff" stroke="#3b82f6" stroke-width="2.5"/>
+                                <text x="48" y="42" text-anchor="middle" font-size="22" class="animate-glow">💡</text>
+                                <text x="48" y="64" text-anchor="middle" font-size="11" font-weight="900" fill="#1d4ed8">著作権 ©</text>
+
+                                <!-- 左下：産業財産権 ® と回転歯車 -->
+                                <rect x="10" y="88" width="76" height="62" rx="12" fill="#fffbeb" stroke="#f59e0b" stroke-width="2.5"/>
+                                <g transform="translate(48, 112)">
+                                    <text x="0" y="6" text-anchor="middle" font-size="20" class="animate-spin-gear">⚙️</text>
+                                </g>
+                                <text x="48" y="138" text-anchor="middle" font-size="10.5" font-weight="900" fill="#b45309">産業財産権 ®</text>
+
+                                <!-- 連動フロー矢印 -->
+                                <path d="M88,45 L138,72" stroke="#2563eb" stroke-width="3" class="animate-flow"/>
+                                <path d="M88,119 L138,92" stroke="#f59e0b" stroke-width="3" class="animate-flow"/>
+
+                                <!-- 右：保護シールド -->
+                                <g class="animate-glow">
+                                    <path d="M192,28 L238,44 L238,90 C238,118 216,136 192,146 C168,136 146,118 146,90 L146,44 Z" fill="#1d4ed8" stroke="#93c5fd" stroke-width="3"/>
+                                    <text x="192" y="76" text-anchor="middle" font-size="13" font-weight="900" fill="#ffffff">知的財産権</text>
+                                    <text x="192" y="96" text-anchor="middle" font-size="11" font-weight="900" fill="#fde047">シールド</text>
+                                    <text x="192" y="116" text-anchor="middle" font-size="16">🛡️✨</text>
+                                </g>
+                            </svg>
+                            <span class="text-xs font-bold text-slate-800 bg-white px-3 py-1 rounded-full border border-slate-200 shadow-sm">
+                                💡 創作・発明 ➔ 🛡️ 権利のシールドで保護！
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 6つの学習ステップ -->
+                <div class="bg-slate-50 p-5 rounded-xl border border-slate-200 space-y-3">
+                    <h3 class="font-bold text-slate-800 text-base flex items-center gap-2">
+                        <i class="fa-solid fa-map-location-dot text-blue-600"></i> 今日の学習ステップ（全13スライド）
+                    </h3>
+                    <div class="grid sm:grid-cols-2 md:grid-cols-3 gap-3 text-sm font-bold text-slate-700">
+                        <div class="bg-white p-3.5 rounded-xl border border-slate-200 flex items-center gap-3">
+                            <span class="bg-blue-600 text-white w-7 h-7 rounded-full flex items-center justify-center shrink-0">1</span>
+                            <span>知的財産権の2本柱 ＆ 利益のサイクル</span>
+                        </div>
+                        <div class="bg-white p-3.5 rounded-xl border border-slate-200 flex items-center gap-3">
+                            <span class="bg-blue-600 text-white w-7 h-7 rounded-full flex items-center justify-center shrink-0">2</span>
+                            <span>©マーク・®マークと学ぶメリット</span>
+                        </div>
+                        <div class="bg-amber-50 border-2 border-amber-400 text-amber-950 p-3.5 rounded-xl flex items-center gap-3">
+                            <span class="bg-amber-500 text-white w-7 h-7 rounded-full flex items-center justify-center shrink-0">3</span>
+                            <span>⚖️ 体験ラボ①：身近な著作権◯×ジャッジ</span>
+                        </div>
+                        <div class="bg-white p-3.5 rounded-xl border border-slate-200 flex items-center gap-3">
+                            <span class="bg-blue-600 text-white w-7 h-7 rounded-full flex items-center justify-center shrink-0">4</span>
+                            <span>📱 スマホで見る！産業財産権の4つの権利</span>
+                        </div>
+                        <div class="bg-amber-50 border-2 border-amber-400 text-amber-950 p-3.5 rounded-xl flex items-center gap-3">
+                            <span class="bg-amber-500 text-white w-7 h-7 rounded-full flex items-center justify-center shrink-0">5</span>
+                            <span>⏳ 体験ラボ②：保護期間シミュレーター</span>
+                        </div>
+                        <div class="bg-emerald-600 text-white p-3.5 rounded-xl flex items-center gap-3 shadow-sm">
+                            <span class="bg-white text-emerald-800 w-7 h-7 rounded-full flex items-center justify-center shrink-0">6</span>
+                            <span>✅ 有名実例・確認クイズ ＆ 復習ゲーム</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== SLIDE 02 / 13: 【学習目標】知的財産権とは？ ===== -->
+        <section id="slide-1" class="slide-container hidden">
+            <div class="bg-white border border-slate-200 rounded-2xl p-6 md:p-8 shadow-md space-y-5">
+                <div class="border-b border-slate-200 pb-3 flex items-center justify-between">
+                    <span class="text-blue-600 font-bold tracking-wider text-sm md:text-base">SLIDE 02 / 13</span>
+                    <span class="bg-blue-50 text-blue-700 border border-blue-200 text-xs md:text-sm px-3 py-1 rounded-full font-bold">学習目標と全体像</span>
+                </div>
+                <h2 class="text-2xl md:text-3xl font-black text-slate-900 flex items-center gap-3">
+                    <i class="fa-solid fa-bullseye text-blue-600"></i> 今日の学習目標と<ruby>知的財産権<rt>ちてきざいさんけん</rt></ruby>の2本柱
+                </h2>
+
+                <!-- 学習目標バナー -->
+                <div class="bg-blue-50 border-2 border-blue-300 rounded-2xl p-4 text-center">
+                    <p class="text-base md:text-xl font-black text-blue-950">
+                        🎯 【目標】<ruby>知的財産権<rt>ちてきざいさんけん</rt></ruby>の学習を通して、<ruby>自身<rt>じしん</rt></ruby>と<ruby>他者<rt>たしゃ</rt></ruby>の作品を守れるようにしよう。
+                    </p>
+                </div>
+
+                <!-- 動くSVGツリー図解 -->
+                <div class="bg-slate-900 rounded-2xl p-3.5 border-2 border-slate-700">
+                    <svg viewBox="0 0 600 135" class="w-full h-32">
+                        <rect x="180" y="8" width="240" height="32" rx="16" fill="#2563eb" stroke="#93c5fd" stroke-width="2"/>
+                        <text x="300" y="29" text-anchor="middle" font-size="13" font-weight="900" fill="#ffffff">知的財産権（人間の知的な創造や発明の権利）</text>
+                        <path d="M250,40 L155,66" stroke="#38bdf8" stroke-width="3" class="animate-flow"/>
+                        <path d="M350,40 L445,66" stroke="#facc15" stroke-width="3" class="animate-flow"/>
+                        <rect x="35" y="68" width="240" height="56" rx="12" fill="#eff6ff" stroke="#3b82f6" stroke-width="2.5"/>
+                        <text x="155" y="91" text-anchor="middle" font-size="13" font-weight="900" fill="#1d4ed8">① 著作権（著作物に関わる権利）</text>
+                        <text x="155" y="111" text-anchor="middle" font-size="10" font-weight="bold" fill="#334155">手続き不要！創作した瞬間に自動発生</text>
+                        <rect x="325" y="68" width="240" height="56" rx="12" fill="#fffbeb" stroke="#f59e0b" stroke-width="2.5"/>
+                        <text x="445" y="91" text-anchor="middle" font-size="13" font-weight="900" fill="#b45309">② 産業財産権（発明などに関わる権利）</text>
+                        <text x="445" y="111" text-anchor="middle" font-size="10" font-weight="bold" fill="#334155">特許庁に出願し、登録されることで発生</text>
+                    </svg>
+                </div>
+
+                <!-- 2本柱の比較カード -->
+                <div class="grid md:grid-cols-2 gap-4">
+                    <div class="bg-blue-50/70 border-2 border-blue-200 rounded-2xl p-4 space-y-1.5">
+                        <span class="bg-blue-600 text-white text-xs font-black px-3 py-0.5 rounded-full">柱 1：著作権</span>
+                        <h3 class="font-black text-lg text-slate-900">文化的な作品・表現を守る</h3>
+                        <p class="text-xs md:text-sm font-bold text-slate-700 leading-relaxed">
+                            文学・音楽・美術・写真・映画・プログラムなど、自分の考えや気持ちを表現した「<ruby>著作物<rt>ちょさくぶつ</rt></ruby>」を他人に無断で利用されないための権利です。
+                        </p>
+                    </div>
+                    <div class="bg-amber-50/70 border-2 border-amber-200 rounded-2xl p-4 space-y-1.5">
+                        <span class="bg-amber-500 text-white text-xs font-black px-3 py-0.5 rounded-full">柱 2：産業財産権</span>
+                        <h3 class="font-black text-lg text-slate-900">新しい技術・デザイン・ブランドを守る</h3>
+                        <p class="text-xs md:text-sm font-bold text-slate-700 leading-relaxed">
+                            <strong><ruby>特許権<rt>とっきょけん</rt></ruby>・<ruby>実用新案権<rt>じつようしんあんけん</rt></ruby>・<ruby>意匠権<rt>いしょうけん</rt></ruby>・<ruby>商標権<rt>しょうひょうけん</rt></ruby></strong>の4つがあり、産業の発展や企業の信用を守っています。
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== SLIDE 03 / 13: 【著作権①】著作権の仕組みと利益のサイクル ===== -->
+        <section id="slide-2" class="slide-container hidden">
+            <div class="bg-white border border-slate-200 rounded-2xl p-6 md:p-8 shadow-md space-y-4">
+                <div class="border-b border-slate-200 pb-3 flex items-center justify-between">
+                    <span class="text-blue-600 font-bold tracking-wider text-sm md:text-base">SLIDE 03 / 13</span>
+                    <span class="bg-blue-50 text-blue-700 border border-blue-200 text-xs md:text-sm px-3 py-1 rounded-full font-bold">著作権①：仕組みと文化の発展</span>
+                </div>
+                <h2 class="text-xl md:text-3xl font-black text-slate-900 flex items-center gap-2">
+                    <i class="fa-solid fa-arrows-spin text-blue-600"></i> <ruby>著作権<rt>ちょさくけん</rt></ruby>の仕組みと利益のサイクル
+                </h2>
+
+                <div class="bg-blue-50/80 border-2 border-blue-300 rounded-2xl p-3.5 text-xs md:text-sm font-bold text-slate-800">
+                    📖 <strong>著作権とは</strong>：文学・音楽・美術・写真・映画・プログラムなどのように、文字や記号、音や色彩などで表現した<ruby>著作物<rt>ちょさくぶつ</rt></ruby>を他人に無断で利用されないための権利。<strong><ruby>著作権法<rt>ちょさくけんほう</rt></ruby></strong>によって保護され、著作権者の財産を守ります。
+                </div>
+
+                <!-- 動くSVG循環図 -->
+                <div class="bg-slate-900 rounded-2xl p-4 border-2 border-slate-700 text-white">
+                    <div class="text-xs font-black text-amber-300 text-center mb-2">
+                        🔄 著作権制度は著作者の利益を守り、新しい作品を生み出す大きな流れを作る！
+                    </div>
+                    <svg viewBox="0 0 580 185" class="w-full h-44 bg-slate-800 rounded-xl border border-slate-600">
+                        <!-- 左：利用者 -->
+                        <rect x="24" y="28" width="160" height="128" rx="18" fill="#fef9c3" stroke="#eab308" stroke-width="2.5"/>
+                        <text x="104" y="64" text-anchor="middle" font-size="24">💿 📖 🎬</text>
+                        <text x="104" y="92" text-anchor="middle" font-size="12" font-weight="900" fill="#854d0e">著作物を利用します</text>
+                        <text x="104" y="112" text-anchor="middle" font-size="10" font-weight="bold" fill="#713f12">文化的に豊かな生活を</text>
+                        <text x="104" y="128" text-anchor="middle" font-size="10" font-weight="bold" fill="#713f12">おくることができる</text>
+
+                        <!-- 右：著作者 -->
+                        <rect x="396" y="28" width="160" height="128" rx="18" fill="#dbeafe" stroke="#3b82f6" stroke-width="2.5"/>
+                        <text x="476" y="64" text-anchor="middle" font-size="24">🎸 🎨 💻</text>
+                        <text x="476" y="92" text-anchor="middle" font-size="12" font-weight="900" fill="#1e3a8a">著作者（クリエイター）</text>
+                        <text x="476" y="112" text-anchor="middle" font-size="10" font-weight="bold" fill="#1e40af">使用料（報酬）を</text>
+                        <text x="476" y="128" text-anchor="middle" font-size="10" font-weight="bold" fill="#1e40af">次の創作活動に役立てる</text>
+
+                        <!-- 上の矢印：利用を許可します -->
+                        <path d="M390,56 L194,56" stroke="#4ade80" stroke-width="4" class="animate-flow"/>
+                        <polygon points="186,56 198,49 198,63" fill="#4ade80"/>
+                        <rect x="225" y="26" width="130" height="24" rx="12" fill="#059669"/>
+                        <text x="290" y="42" text-anchor="middle" font-size="11" font-weight="900" fill="#ffffff">利用を許可します</text>
+
+                        <!-- 下の矢印：使用料を支払います -->
+                        <path d="M190,128 L386,128" stroke="#facc15" stroke-width="4" class="animate-flow"/>
+                        <polygon points="394,128 382,121 382,135" fill="#facc15"/>
+                        <rect x="215" y="138" width="150" height="24" rx="12" fill="#ca8a04"/>
+                        <text x="290" y="154" text-anchor="middle" font-size="11" font-weight="900" fill="#ffffff">使用料を支払います</text>
+
+                        <!-- 中央 -->
+                        <text x="290" y="97" text-anchor="middle" font-size="14" font-weight="900" fill="#38bdf8" class="animate-glow">✨ 文化の発展 ✨</text>
+                    </svg>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== SLIDE 04 / 13: 【著作権②】著作物のマーク（©と®） ===== -->
+        <section id="slide-3" class="slide-container hidden">
+            <div class="bg-white border border-slate-200 rounded-2xl p-6 md:p-8 shadow-md space-y-5">
+                <div class="border-b border-slate-200 pb-3 flex items-center justify-between">
+                    <span class="text-blue-600 font-bold tracking-wider text-sm md:text-base">SLIDE 04 / 13</span>
+                    <span class="bg-blue-50 text-blue-700 border border-blue-200 text-xs md:text-sm px-3 py-1 rounded-full font-bold">著作権②：見分けたい2つのマーク</span>
+                </div>
+                <h2 class="text-xl md:text-3xl font-black text-slate-900 flex items-center gap-2">
+                    <i class="fa-solid fa-copyright text-blue-600"></i> 身の回りで見かける2つのマーク：©マーク と ®マーク
+                </h2>
+
+                <p class="text-xs md:text-base font-bold text-slate-700">
+                    本やゲーム、お菓子のパッケージや企業のロゴの右上についている「©」と「®」には、それぞれ異なる大切な意味があります！
+                </p>
+
+                <div class="grid md:grid-cols-2 gap-6">
+                    <!-- Cマーク -->
+                    <div class="bg-blue-50/80 border-2 border-blue-400 rounded-2xl p-6 flex flex-col items-center text-center space-y-3 shadow-sm">
+                        <div class="w-24 h-24 rounded-3xl bg-white border-4 border-blue-500 flex items-center justify-center shadow">
+                            <svg viewBox="0 0 80 80" class="w-16 h-16 animate-glow">
+                                <circle cx="40" cy="40" r="32" fill="none" stroke="#1d4ed8" stroke-width="6"/>
+                                <text x="40" y="52" text-anchor="middle" font-size="38" font-weight="900" fill="#1d4ed8">C</text>
+                            </svg>
+                        </div>
+                        <span class="bg-blue-600 text-white text-xs md:text-sm font-black px-4 py-1 rounded-full">
+                            Cマーク（<ruby>著作権表示<rt>ちょさくけんひょうじ</rt></ruby>）
+                        </span>
+                        <h3 class="text-xl font-black text-slate-900">Copyright（著作権あり）</h3>
+                        <p class="text-xs md:text-sm font-bold text-slate-700 leading-relaxed">
+                            <strong>「著作権（Copyright）がある」</strong>という意味を持つマーク。本・ゲームソフト・Webサイト・映画などの末尾に「© 2026 制作者名」のように表示されます。
+                        </p>
+                    </div>
+
+                    <!-- Rマーク -->
+                    <div class="bg-amber-50/80 border-2 border-amber-400 rounded-2xl p-6 flex flex-col items-center text-center space-y-3 shadow-sm">
+                        <div class="w-24 h-24 rounded-3xl bg-white border-4 border-amber-500 flex items-center justify-center shadow">
+                            <svg viewBox="0 0 80 80" class="w-16 h-16 animate-glow">
+                                <circle cx="40" cy="40" r="32" fill="none" stroke="#b45309" stroke-width="6"/>
+                                <text x="40" y="52" text-anchor="middle" font-size="38" font-weight="900" fill="#b45309">R</text>
+                            </svg>
+                        </div>
+                        <span class="bg-amber-500 text-white text-xs md:text-sm font-black px-4 py-1 rounded-full">
+                            Rマーク（<ruby>登録商標<rt>とうろくしょうひょう</rt></ruby>マーク）
+                        </span>
+                        <h3 class="text-xl font-black text-slate-900">Registered Trademark（商標登録済み）</h3>
+                        <p class="text-xs md:text-sm font-bold text-slate-700 leading-relaxed">
+                            <strong>「商標登録済みの商標（ブランド名やロゴ）である」</strong>という意味を持つマーク。商品パッケージや企業ロゴの右上に付いており、勝手に真似できない目印です。
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== SLIDE 05 / 13: 【なぜ学ぶ？】著作権を学ぶメリット・大切さ ===== -->
+        <section id="slide-4" class="slide-container hidden">
+            <div class="bg-white border border-slate-200 rounded-2xl p-6 md:p-8 shadow-md space-y-5">
+                <div class="border-b border-slate-200 pb-3 flex items-center justify-between">
+                    <span class="text-blue-600 font-bold tracking-wider text-sm md:text-base">SLIDE 05 / 13</span>
+                    <span class="bg-rose-50 text-rose-700 border border-rose-200 text-xs md:text-sm px-3 py-1 rounded-full font-bold">学ぶ意味・メリット</span>
+                </div>
+                <h2 class="text-xl md:text-3xl font-black text-slate-900 flex items-center gap-2">
+                    <i class="fa-solid fa-lightbulb text-amber-500"></i> なぜ<ruby>著作権<rt>ちょさくけん</rt></ruby>を学ぶ必要があるの？3つのメリット
+                </h2>
+
+                <div class="bg-amber-50 border-2 border-amber-300 rounded-2xl p-4 text-xs md:text-base font-bold text-slate-800">
+                    💡 スマホやSNSで誰でも簡単に画像・音楽・動画を投稿できる時代だからこそ、<strong>著作権の知識とルールを身につけていること</strong>が自分とクリエイターを守る力になります！
+                </div>
+
+                <div class="grid md:grid-cols-3 gap-4">
+                    <!-- メリット1 -->
+                    <div class="bg-rose-50/70 border-2 border-rose-300 rounded-2xl p-4 space-y-2 flex flex-col justify-between">
+                        <div class="space-y-1.5">
+                            <span class="bg-rose-600 text-white text-xs font-black px-2.5 py-0.5 rounded-full">メリット ①</span>
+                            <h3 class="font-black text-slate-900 text-base md:text-lg">SNSや動画投稿で加害者にならないため</h3>
+                            <p class="text-xs md:text-sm text-slate-800 font-medium leading-relaxed">
+                                「知らなかった」「みんなやっているから」では済まされません。ルールを知っていれば、うっかり無断転載や違法ダウンロードをしてトラブルや犯罪の加害者になるのを防げます。
+                            </p>
+                        </div>
+                        <div class="bg-white border border-rose-200 rounded-xl p-2 text-center text-xs font-black text-rose-900">
+                            🛡️ 自分の未来とアカウントをトラブルから守る！
+                        </div>
+                    </div>
+
+                    <!-- メリット2 -->
+                    <div class="bg-blue-50/70 border-2 border-blue-300 rounded-2xl p-4 space-y-2 flex flex-col justify-between">
+                        <div class="space-y-1.5">
+                            <span class="bg-blue-600 text-white text-xs font-black px-2.5 py-0.5 rounded-full">メリット ②</span>
+                            <h3 class="font-black text-slate-900 text-base md:text-lg">自分のイラスト・音楽・プログラムを守るため</h3>
+                            <p class="text-xs md:text-sm text-slate-800 font-medium leading-relaxed">
+                                中学生でも自分が描いたイラスト、作った曲、書いたプログラムには著作権があります。知識があれば、自分の努力の結晶を勝手にコピー・悪用されたときに正しく守れます。
+                            </p>
+                        </div>
+                        <div class="bg-white border border-blue-200 rounded-xl p-2 text-center text-xs font-black text-blue-900">
+                            🎨 自分の作品と努力を堂々と主張できる！
+                        </div>
+                    </div>
+
+                    <!-- メリット3 -->
+                    <div class="bg-emerald-50/70 border-2 border-emerald-300 rounded-2xl p-4 space-y-2 flex flex-col justify-between">
+                        <div class="space-y-1.5">
+                            <span class="bg-emerald-600 text-white text-xs font-black px-2.5 py-0.5 rounded-full">メリット ③</span>
+                            <h3 class="font-black text-slate-900 text-base md:text-lg">クリエイターを応援し新しい作品が生まれ続ける社会にするため</h3>
+                            <p class="text-xs md:text-sm text-slate-800 font-medium leading-relaxed">
+                                正規の方法で音楽やアニメ・ゲームを楽しむことでクリエイターに正当な報酬が届き、私たちが大好きな新しい作品がこれからも生まれ続ける豊かな文化を支えられます。
+                            </p>
+                        </div>
+                        <div class="bg-white border border-emerald-200 rounded-xl p-2 text-center text-xs font-black text-emerald-900">
+                            ✨ 好きな作品が生まれ続ける文化を応援できる！
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== SLIDE 06 / 13: 【体験ラボ①】身近な著作権◯×ジャッジ（厳選10問） ===== -->
+        <section id="slide-5" class="slide-container hidden">
+            <div class="bg-white border border-slate-200 rounded-2xl p-6 md:p-8 shadow-md space-y-4">
+                <div class="border-b border-slate-200 pb-3 flex items-center justify-between">
+                    <span class="text-blue-600 font-bold tracking-wider text-sm md:text-base">SLIDE 06 / 13</span>
+                    <span class="bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs md:text-sm px-3 py-1 rounded-full font-bold">体験ラボ①：身近な著作権◯×ジャッジ</span>
+                </div>
+
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                    <h2 class="text-xl md:text-2xl font-black text-slate-900 flex items-center gap-2">
+                        <i class="fa-solid fa-gavel text-blue-600"></i> 身近なケースを◯・×でタップ判定しよう！（厳選10問）
+                    </h2>
+                    <div class="flex items-center gap-2">
+                        <span id="ox-score-badge" class="bg-emerald-100 text-emerald-900 border border-emerald-300 px-3 py-1 rounded-full text-xs md:text-sm font-black">
+                            正解数: 0 / 10
+                        </span>
+                        <button type="button" onclick="resetOxLab()" class="bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold px-3 py-1 rounded-xl text-xs transition">
+                            最初から
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 10問ナビゲーションドット -->
+                <div class="flex flex-wrap gap-1.5 justify-center" id="ox-nav-dots"></div>
+
+                <!-- ジャッジカード -->
+                <div class="grid md:grid-cols-12 gap-4 items-stretch">
+                    <div class="md:col-span-8 bg-blue-50/60 border-2 border-blue-200 rounded-2xl p-5 flex flex-col justify-between space-y-4">
+                        <div class="space-y-2">
+                            <div class="flex items-center justify-between">
+                                <span id="ox-q-num" class="bg-blue-600 text-white text-xs font-black px-3 py-1 rounded-full">ケース 1 / 10</span>
+                                <span id="ox-q-category" class="text-xs font-bold text-blue-800 bg-white px-2.5 py-0.5 rounded-full border border-blue-200">技術の授業</span>
+                            </div>
+                            <h3 id="ox-q-text" class="text-lg md:text-xl font-black text-slate-900 leading-relaxed py-1">
+                                問題を読み込み中...
+                            </h3>
+                        </div>
+
+                        <!-- ◯ / × 大きなタッチボタン -->
+                        <div class="grid grid-cols-2 gap-4">
+                            <button type="button" id="ox-btn-o" onclick="judgeOx(true)" class="bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white font-black py-4 px-4 rounded-2xl shadow-md text-base md:text-lg transition flex flex-col items-center gap-1 border-2 border-emerald-400">
+                                <span class="text-2xl">⭕</span>
+                                <span>◯（問題ない・その通り）</span>
+                            </button>
+                            <button type="button" id="ox-btn-x" onclick="judgeOx(false)" class="bg-rose-600 hover:bg-rose-700 active:scale-95 text-white font-black py-4 px-4 rounded-2xl shadow-md text-base md:text-lg transition flex flex-col items-center gap-1 border-2 border-rose-400">
+                                <span class="text-2xl">❌</span>
+                                <span>×（違反・許可が必要）</span>
+                            </button>
+                        </div>
+
+                        <!-- 即時解説エリア -->
+                        <div id="ox-feedback" class="hidden p-3.5 rounded-xl border-2 text-xs md:text-sm font-bold leading-relaxed"></div>
+                    </div>
+
+                    <!-- 右側：SVG判定スタンプ ＆ 次のケースボタン -->
+                    <div class="md:col-span-4 bg-slate-900 rounded-2xl p-4 border-2 border-slate-700 flex flex-col items-center justify-between text-white space-y-3">
+                        <div class="text-xs font-black text-amber-300">⚖️ ジャッジ結果スタンプ</div>
+                        <div id="ox-stamp-area" class="w-32 h-32 flex items-center justify-center">
+                            <svg viewBox="0 0 120 120" class="w-28 h-28 opacity-40">
+                                <circle cx="60" cy="60" r="50" fill="none" stroke="#94a3b8" stroke-width="4" stroke-dasharray="6 4"/>
+                                <text x="60" y="66" text-anchor="middle" font-size="16" font-weight="900" fill="#cbd5e1">判定待ち</text>
+                            </svg>
+                        </div>
+                        <button type="button" id="ox-next-btn" onclick="nextOxCase()" class="w-full bg-blue-600 hover:bg-blue-500 active:scale-95 text-white font-black py-3 rounded-xl text-sm shadow transition">
+                            次のケースへ ➔
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== SLIDE 07 / 13: 【著作権の侵害】犯罪としての罰則と中学生の事例（Chart.js ①） ===== -->
+        <section id="slide-6" class="slide-container hidden">
+            <div class="bg-white border border-slate-200 rounded-2xl p-6 md:p-8 shadow-md space-y-4">
+                <div class="border-b border-slate-200 pb-3 flex items-center justify-between">
+                    <span class="text-blue-600 font-bold tracking-wider text-sm md:text-base">SLIDE 07 / 13</span>
+                    <span class="bg-rose-50 text-rose-700 border border-rose-200 text-xs md:text-sm px-3 py-1 rounded-full font-bold">著作権侵害の罰則</span>
+                </div>
+                <h2 class="text-xl md:text-3xl font-black text-slate-900 flex items-center gap-2">
+                    <i class="fa-solid fa-triangle-exclamation text-rose-600"></i> <ruby>著作権侵害<rt>ちょさくけんしんがい</rt></ruby>は犯罪！重い罰則と中学生の事例
+                </h2>
+
+                <div class="bg-rose-50 border-2 border-rose-300 rounded-2xl p-3.5 text-xs md:text-sm font-bold text-rose-950">
+                    ⚠️ 著作権侵害に関する事件は毎年起きており、<strong>中学生が起こして警察に検挙された実例</strong>もあります。被害者である著作権者が訴えることで侵害者を処罰できる重大な犯罪です！
+                </div>
+
+                <div class="grid md:grid-cols-12 gap-5 items-stretch">
+                    <!-- 左：罰則カード＋事例リンク -->
+                    <div class="md:col-span-6 flex flex-col justify-between gap-3">
+                        <div class="bg-slate-50 border-2 border-slate-200 rounded-2xl p-4 space-y-3">
+                            <h3 class="font-black text-slate-900 text-base flex items-center gap-2">
+                                <i class="fa-solid fa-handcuffs text-rose-600"></i> 著作権・出版権・著作隣接権の侵害の罰則
+                            </h3>
+                            <div class="bg-white border-2 border-rose-200 rounded-xl p-3">
+                                <span class="text-xs font-black text-rose-600 block">👤 個人が侵害した場合</span>
+                                <span class="text-base md:text-lg font-black text-slate-900">10年以下の<ruby>懲役<rt>ちょうえき</rt></ruby> または 1,000万円以下の罰金</span>
+                            </div>
+                            <div class="bg-white border-2 border-rose-300 rounded-xl p-3">
+                                <span class="text-xs font-black text-rose-700 block">🏢 法人などが侵害した場合</span>
+                                <span class="text-base md:text-lg font-black text-slate-900">3億円以下の罰金</span>
+                            </div>
+                        </div>
+
+                        <a href="https://www2.accsjp.or.jp/criminal/" target="_blank" rel="noopener noreferrer" class="bg-rose-600 hover:bg-rose-700 active:scale-95 text-white font-black p-4 rounded-2xl shadow-md transition flex items-center justify-between gap-3">
+                            <div class="text-left">
+                                <div class="text-[11px] text-rose-100 font-bold">実際の事件を見て危険性を実感しよう</div>
+                                <div class="text-sm md:text-base">ACCS 著作権侵害の事件事例集を開く</div>
+                            </div>
+                            <i class="fa-solid fa-arrow-up-right-from-square text-lg shrink-0"></i>
+                        </a>
+                    </div>
+
+                    <!-- 右：Chart.js グラフ①（個人と法人の罰金上限比較） -->
+                    <div class="md:col-span-6 bg-white border-2 border-slate-200 rounded-2xl p-4 flex flex-col justify-between shadow-sm">
+                        <div class="text-xs md:text-sm font-black text-slate-800 text-center mb-1">
+                            📊 著作権侵害の罰金上限の比較（単位：万円）
+                        </div>
+                        <div class="h-44 relative">
+                            <canvas id="penalty-chart"></canvas>
+                        </div>
+                        <p class="text-[11px] font-bold text-slate-600 text-center mt-1">
+                            ※罰金などの刑事罰とは別に、被害者から高額な「<ruby>損害賠償<rt>そんがいばいしょう</rt></ruby>」を請求されることもあります。
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== SLIDE 08 / 13: 【産業財産権①】スマートフォンで見る！4つの権利の図式マップ ===== -->
+        <section id="slide-7" class="slide-container hidden">
+            <div class="bg-white border border-slate-200 rounded-2xl p-5 md:p-7 shadow-md space-y-4">
+                <div class="border-b border-slate-200 pb-2.5 flex items-center justify-between">
+                    <span class="text-blue-600 font-bold tracking-wider text-sm md:text-base">SLIDE 08 / 13</span>
+                    <span class="bg-amber-50 text-amber-800 border border-amber-200 text-xs md:text-sm px-3 py-1 rounded-full font-bold">産業財産権①：4つの権利図式マップ</span>
+                </div>
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+                    <h2 class="text-xl md:text-2xl font-black text-slate-900 flex items-center gap-2">
+                        <i class="fa-solid fa-mobile-screen text-blue-600"></i> スマートフォンで見る！<ruby>産業財産権<rt>さんぎょうざいさんけん</rt></ruby>の4つの権利
+                    </h2>
+                    <span class="text-xs font-bold text-blue-700 bg-blue-50 px-3 py-1 rounded-full border border-blue-200">👇 パーツやカードをタップして光らせよう！</span>
+                </div>
+
+                <!-- 中央に大きなスマホSVG＋4箇所引き出し線＋インタラクティブハイライト -->
+                <div class="bg-slate-900 rounded-2xl p-3.5 border-2 border-slate-700 text-white space-y-2.5">
+                    <svg viewBox="0 0 680 285" class="w-full h-64 sm:h-72">
+                        <!-- 中央のスマートフォン本体 -->
+                        <g transform="translate(270, 18)">
+                            <!-- ③ 意匠権パーツ（全体のスマートな形状・カメラ配置・色彩） -->
+                            <g id="phone-part-design" class="cursor-pointer" onclick="highlightIpPart('design')">
+                                <rect id="phone-outline" x="14" y="4" width="112" height="236" rx="24" fill="#1e293b" stroke="#10b981" stroke-width="4"/>
+                                <!-- カメラレンズ3眼（意匠権） -->
+                                <rect x="24" y="14" width="38" height="20" rx="8" fill="#0f172a" stroke="#10b981" stroke-width="1.5"/>
+                                <circle cx="33" cy="24" r="4" fill="#10b981"/>
+                                <circle cx="44" cy="24" r="4" fill="#10b981"/>
+                                <circle cx="55" cy="24" r="4" fill="#10b981"/>
+                            </g>
+
+                            <!-- 画面ベース -->
+                            <rect x="22" y="40" width="96" height="184" rx="12" fill="#0f172a" stroke="#334155" stroke-width="1.5"/>
+
+                            <!-- ① 特許権パーツ（ズーム・回転操作 ＋ 内部バッテリー） -->
+                            <g id="phone-part-patent" class="cursor-pointer" onclick="highlightIpPart('patent')">
+                                <rect x="28" y="47" width="84" height="54" rx="8" fill="#1e3a8a" fill-opacity="0.7" stroke="#60a5fa" stroke-width="2"/>
+                                <text x="70" y="65" text-anchor="middle" font-size="10.5" font-weight="900" fill="#93c5fd">🔍ズーム・回転操作</text>
+                                <rect x="42" y="73" width="52" height="20" rx="4" fill="#1d4ed8" stroke="#bae6fd" stroke-width="1.5"/>
+                                <rect x="94" y="78" width="4" height="10" rx="1" fill="#bae6fd"/>
+                                <text x="68" y="87" text-anchor="middle" font-size="8.5" font-weight="900" fill="#ffffff">🔋Li-ion電池</text>
+                            </g>
+
+                            <!-- ② 実用新案権パーツ（側面のボタン配置や構造） -->
+                            <g id="phone-part-utility" class="cursor-pointer" onclick="highlightIpPart('utility')">
+                                <rect x="7" y="64" width="7" height="30" rx="3" fill="#38bdf8" stroke="#e0f2fe" stroke-width="1.5"/>
+                                <rect x="7" y="102" width="7" height="30" rx="3" fill="#38bdf8" stroke="#e0f2fe" stroke-width="1.5"/>
+                                <rect x="28" y="108" width="84" height="44" rx="8" fill="#0c4a6e" fill-opacity="0.7" stroke="#38bdf8" stroke-width="2"/>
+                                <text x="70" y="127" text-anchor="middle" font-size="9.5" font-weight="900" fill="#7dd3fc">🔧 側面ボタンの</text>
+                                <text x="70" y="142" text-anchor="middle" font-size="9.5" font-weight="900" fill="#e0f2fe">配置・内部構造</text>
+                            </g>
+
+                            <!-- ④ 商標権パーツ（メーカーのロゴマーク） -->
+                            <g id="phone-part-trademark" class="cursor-pointer" onclick="highlightIpPart('trademark')">
+                                <rect x="34" y="162" width="72" height="44" rx="10" fill="#fef08a" stroke="#f59e0b" stroke-width="2.5"/>
+                                <text x="70" y="182" text-anchor="middle" font-size="11" font-weight="900" fill="#854d0e">メーカー</text>
+                                <text x="70" y="198" text-anchor="middle" font-size="12" font-weight="900" fill="#b45309">ロゴ®</text>
+                            </g>
+                        </g>
+
+                        <!-- 左上引き出し線 ＆ カード：① 特許権 -->
+                        <polyline points="298,86 235,54 206,54" fill="none" stroke="#60a5fa" stroke-width="3" class="animate-flow"/>
+                        <circle cx="298" cy="86" r="5" fill="#60a5fa" class="animate-glow"/>
+                        <g id="map-card-patent" class="cursor-pointer" onclick="highlightIpPart('patent')">
+                            <rect id="map-rect-patent" x="8" y="10" width="198" height="120" rx="12" fill="#1e3a8a" stroke="#93c5fd" stroke-width="3"/>
+                            <text x="20" y="31" font-size="12.5" font-weight="900" fill="#93c5fd">① 特許権（とっきょけん）</text>
+                            <text x="20" y="50" font-size="10" font-weight="bold" fill="#ffffff">高度な新しい「発明」を保護！</text>
+                            <text x="20" y="66" font-size="9.5" fill="#dbeafe">・リチウムイオン電池の発明</text>
+                            <text x="20" y="81" font-size="9.5" fill="#dbeafe">・画面のズーム・回転操作技術</text>
+                            <text x="20" y="96" font-size="9.5" fill="#dbeafe">・ゲームプログラムの発明など</text>
+                            <rect x="18" y="103" width="178" height="20" rx="6" fill="#2563eb"/>
+                            <text x="107" y="117" text-anchor="middle" font-size="9.5" font-weight="900" fill="#fde047">出願から20年（一部25年）</text>
+                        </g>
+
+                        <!-- 左下引き出し線 ＆ カード：② 実用新案権 -->
+                        <polyline points="277,112 235,196 206,196" fill="none" stroke="#38bdf8" stroke-width="3" class="animate-flow"/>
+                        <circle cx="277" cy="112" r="5" fill="#38bdf8" class="animate-glow"/>
+                        <g id="map-card-utility" class="cursor-pointer" onclick="highlightIpPart('utility')">
+                            <rect id="map-rect-utility" x="8" y="152" width="198" height="120" rx="12" fill="#0c4a6e" stroke="#38bdf8" stroke-width="2"/>
+                            <text x="20" y="173" font-size="12.5" font-weight="900" fill="#7dd3fc">② 実用新案権（じつようしんあん）</text>
+                            <text x="20" y="192" font-size="10" font-weight="bold" fill="#ffffff">物品の「構造・形状の考案」を保護！</text>
+                            <text x="20" y="208" font-size="9.5" fill="#e0f2fe">・電話機の構造に関する考案</text>
+                            <text x="20" y="223" font-size="9.5" fill="#e0f2fe">・押しやすいボタンの配置や構造</text>
+                            <rect x="18" y="245" width="178" height="20" rx="6" fill="#0284c7"/>
+                            <text x="107" y="259" text-anchor="middle" font-size="9.5" font-weight="900" fill="#fde047">出願から10年</text>
+                        </g>
+
+                        <!-- 右上引き出し線 ＆ カード：③ 意匠権 -->
+                        <polyline points="396,52 442,52 474,52" fill="none" stroke="#10b981" stroke-width="3" class="animate-flow"/>
+                        <circle cx="396" cy="52" r="5" fill="#10b981" class="animate-glow"/>
+                        <g id="map-card-design" class="cursor-pointer" onclick="highlightIpPart('design')">
+                            <rect id="map-rect-design" x="474" y="10" width="198" height="120" rx="12" fill="#064e3b" stroke="#10b981" stroke-width="2"/>
+                            <text x="486" y="31" font-size="12.5" font-weight="900" fill="#6ee7b7">③ 意匠権（いしょうけん）</text>
+                            <text x="486" y="50" font-size="10" font-weight="bold" fill="#ffffff">見た目の「デザイン」を保護！</text>
+                            <text x="486" y="66" font-size="9.5" fill="#d1fae5">・スマートにした外観の形状</text>
+                            <text x="486" y="81" font-size="9.5" fill="#d1fae5">・カメラ配置・模様・色彩</text>
+                            <text x="486" y="96" font-size="9.5" fill="#d1fae5">・建築物や画像のデザインなど</text>
+                            <rect x="484" y="103" width="178" height="20" rx="6" fill="#059669"/>
+                            <text x="573" y="117" text-anchor="middle" font-size="9.5" font-weight="900" fill="#fde047">登録から始まり出願から最長25年</text>
+                        </g>
+
+                        <!-- 右下引き出し線 ＆ カード：④ 商標権 -->
+                        <polyline points="376,202 442,202 474,202" fill="none" stroke="#facc15" stroke-width="3" class="animate-flow"/>
+                        <circle cx="376" cy="202" r="5" fill="#facc15" class="animate-glow"/>
+                        <g id="map-card-trademark" class="cursor-pointer" onclick="highlightIpPart('trademark')">
+                            <rect id="map-rect-trademark" x="474" y="152" width="198" height="120" rx="12" fill="#78350f" stroke="#facc15" stroke-width="2"/>
+                            <text x="486" y="173" font-size="12.5" font-weight="900" fill="#fde047">④ 商標権（しょうひょうけん）</text>
+                            <text x="486" y="192" font-size="10" font-weight="bold" fill="#ffffff">信用を保つ「ロゴ・マーク」を保護！</text>
+                            <text x="486" y="208" font-size="9.5" fill="#fef3c7">・電話機メーカーやキャリア各社が</text>
+                            <text x="486" y="223" font-size="9.5" fill="#fef3c7"> 製品や包装に表示するロゴマーク</text>
+                            <rect x="484" y="245" width="178" height="20" rx="6" fill="#d97706"/>
+                            <text x="573" y="259" text-anchor="middle" font-size="9.5" font-weight="900" fill="#ffffff">登録から10年（更新あり）</text>
+                        </g>
+                    </svg>
+
+                    <!-- ハイライト解説バー -->
+                    <div id="ip-highlight-bar" class="bg-slate-800 border border-blue-400 rounded-xl px-4 py-2 text-xs md:text-sm font-bold text-amber-200">
+                        💡 【① 特許権】ハイライト中：リチウムイオン電池に関する発明や、画面操作インターフェイス（ズーム・回転等）に関する発明、ゲームプログラムの発明などを保護します！
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== SLIDE 09 / 13: 【産業財産権②】4つの権利の保護期間と経過年数シミュレーター（Chart.js ②） ===== -->
+        <section id="slide-8" class="slide-container hidden">
+            <div class="bg-white border border-slate-200 rounded-2xl p-6 md:p-8 shadow-md space-y-4">
+                <div class="border-b border-slate-200 pb-3 flex items-center justify-between">
+                    <span class="text-blue-600 font-bold tracking-wider text-sm md:text-base">SLIDE 09 / 13</span>
+                    <span class="bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs md:text-sm px-3 py-1 rounded-full font-bold">体験ラボ②：保護期間シミュレーター</span>
+                </div>
+
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                    <h2 class="text-xl md:text-2xl font-black text-slate-900 flex items-center gap-2">
+                        <i class="fa-solid fa-hourglass-half text-blue-600"></i> 4つの権利の保護期間と経過年数シミュレーター（0〜30年）
+                    </h2>
+                    <span id="elapsed-year-pill" class="text-xs md:text-sm font-black bg-blue-600 text-white px-3.5 py-1 rounded-full shadow-xs">
+                        📅 出願から 12 年目
+                    </span>
+                </div>
+
+                <div class="grid md:grid-cols-12 gap-5 items-stretch">
+                    <!-- 左：Chart.js 比較棒グラフ②（保護期間比較） -->
+                    <div class="md:col-span-5 bg-white border-2 border-slate-200 rounded-2xl p-4 flex flex-col justify-between shadow-sm">
+                        <div class="text-xs md:text-sm font-black text-slate-800 text-center">
+                            📊 産業財産権の保護期間比較（単位：年）
+                        </div>
+                        <div class="h-48 relative my-1">
+                            <canvas id="duration-chart"></canvas>
+                        </div>
+                        <div class="bg-blue-50 border border-blue-200 rounded-xl p-2.5 text-[11px] font-bold text-slate-800 leading-snug">
+                            💡 なぜ永遠に独占させないの？一定期間後に技術を公開し、社会全体でさらに良い製品を開発できるようにするためです！（※商標権のみ更新で継続可能）
+                        </div>
+                    </div>
+
+                    <!-- 右：体験シミュレーター（経過年数スライダー ＋ 4つの保護ステータス） -->
+                    <div class="md:col-span-7 bg-slate-900 text-white rounded-2xl p-4 border-2 border-slate-700 flex flex-col justify-between space-y-3">
+                        <div class="bg-slate-800 p-3.5 rounded-xl border border-slate-600 space-y-2">
+                            <div class="flex justify-between text-xs md:text-sm font-black">
+                                <span class="text-amber-300">🎚️ 出願からの経過年数を動かしてみよう：</span>
+                                <span id="elapsed-year-label" class="text-sky-400 text-base">12 年経過</span>
+                            </div>
+                            <input type="range" id="elapsed-year-slider" min="0" max="30" step="1" value="12" class="w-full bg-slate-600 rounded-lg appearance-none cursor-pointer">
+                            <div class="flex justify-between text-[10px] font-bold text-slate-400">
+                                <span>0年（出願）</span>
+                                <span>10年</span>
+                                <span>20年</span>
+                                <span>25年</span>
+                                <span>30年</span>
+                            </div>
+                        </div>
+
+                        <!-- 4つの権利のリアルタイム保護ステータス -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5" id="protection-status-grid">
+                            <!-- 特許権 -->
+                            <div id="status-card-patent" class="rounded-xl p-3 border-2 transition space-y-1">
+                                <div class="flex items-center justify-between text-xs font-black">
+                                    <span>💡 特許権（原則20年）</span>
+                                    <span id="badge-patent" class="px-2 py-0.5 rounded-full text-[10px]">保護中</span>
+                                </div>
+                                <div id="desc-patent" class="text-[11px] font-bold">残り 8 年間、独占して守られます</div>
+                            </div>
+
+                            <!-- 実用新案権 -->
+                            <div id="status-card-utility" class="rounded-xl p-3 border-2 transition space-y-1">
+                                <div class="flex items-center justify-between text-xs font-black">
+                                    <span>🔧 実用新案権（10年）</span>
+                                    <span id="badge-utility" class="px-2 py-0.5 rounded-full text-[10px]">期間終了</span>
+                                </div>
+                                <div id="desc-utility" class="text-[11px] font-bold">保護期間終了（誰でも使える）</div>
+                            </div>
+
+                            <!-- 意匠権 -->
+                            <div id="status-card-design" class="rounded-xl p-3 border-2 transition space-y-1">
+                                <div class="flex items-center justify-between text-xs font-black">
+                                    <span>🎨 意匠権（最長25年）</span>
+                                    <span id="badge-design" class="px-2 py-0.5 rounded-full text-[10px]">保護中</span>
+                                </div>
+                                <div id="desc-design" class="text-[11px] font-bold">残り 13 年間、デザインを守れます</div>
+                            </div>
+
+                            <!-- 商標権 -->
+                            <div id="status-card-trademark" class="rounded-xl p-3 border-2 transition space-y-1">
+                                <div class="flex items-center justify-between text-xs font-black">
+                                    <span>® 商標権（10年＋更新あり）</span>
+                                    <span id="badge-trademark" class="px-2 py-0.5 rounded-full text-[10px]">更新で継続可能</span>
+                                </div>
+                                <div id="desc-trademark" class="text-[11px] font-bold">10年ごとの更新手続きで半永久的に保護！</div>
+                            </div>
+                        </div>
+
+                        <div id="elapsed-summary-bar" class="bg-slate-800 border border-slate-600 rounded-xl p-2.5 text-xs font-bold text-amber-200">
+                            💡 12年目：実用新案権（10年）は終了しましたが、特許権・意匠権・商標権は有効です！
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== SLIDE 10 / 13: 【なぜ学ぶ？】産業財産権を知っていると何が得？ ===== -->
+        <section id="slide-9" class="slide-container hidden">
+            <div class="bg-white border border-slate-200 rounded-2xl p-6 md:p-8 shadow-md space-y-5">
+                <div class="border-b border-slate-200 pb-3 flex items-center justify-between">
+                    <span class="text-blue-600 font-bold tracking-wider text-sm md:text-base">SLIDE 10 / 13</span>
+                    <span class="bg-rose-50 text-rose-700 border border-rose-200 text-xs md:text-sm px-3 py-1 rounded-full font-bold">学ぶ意味・メリット</span>
+                </div>
+                <h2 class="text-xl md:text-3xl font-black text-slate-900 flex items-center gap-2">
+                    <i class="fa-solid fa-star text-amber-500"></i> <ruby>産業財産権<rt>さんぎょうざいさんけん</rt></ruby>を知っていると何が得？3つのメリット
+                </h2>
+
+                <div class="bg-blue-50 border-2 border-blue-300 rounded-2xl p-4 text-xs md:text-base font-bold text-slate-800">
+                    ✨ 産業財産権は企業の発明家だけの話ではありません！中学生の日常の買い物や学校行事、そして将来の仕事でも<strong>確実に役立つ3つのメリット</strong>があります。
+                </div>
+
+                <div class="grid md:grid-cols-3 gap-4">
+                    <!-- メリット1 -->
+                    <div class="bg-amber-50/70 border-2 border-amber-300 rounded-2xl p-4 space-y-2 flex flex-col justify-between">
+                        <div class="space-y-1.5">
+                            <span class="bg-amber-500 text-white text-xs font-black px-2.5 py-0.5 rounded-full">メリット ①</span>
+                            <h3 class="font-black text-slate-900 text-base md:text-lg">将来の発明・デザイン・起業で自分のアイデアを独占して利益を守れる</h3>
+                            <p class="text-xs md:text-sm text-slate-800 font-medium leading-relaxed">
+                                将来、新しい製品やアプリを開発したり、デザインやお店を立ち上げたりするとき、特許権・意匠権・商標権を取得すれば他社に真似されず自分のアイデアを資産にできます。
+                            </p>
+                        </div>
+                        <div class="bg-white border border-amber-200 rounded-xl p-2 text-center text-xs font-black text-amber-900">
+                            🚀 自分のアイデアを独占し、ビジネスを守る武器に！
+                        </div>
+                    </div>
+
+                    <!-- メリット2 -->
+                    <div class="bg-rose-50/70 border-2 border-rose-300 rounded-2xl p-4 space-y-2 flex flex-col justify-between">
+                        <div class="space-y-1.5">
+                            <span class="bg-rose-600 text-white text-xs font-black px-2.5 py-0.5 rounded-full">メリット ②</span>
+                            <h3 class="font-black text-slate-900 text-base md:text-lg">他社の特許や商標をうっかり侵害するトラブルを防げる</h3>
+                            <p class="text-xs md:text-sm text-slate-800 font-medium leading-relaxed">
+                                文化祭のオリジナルグッズやTシャツ制作、フリーマーケットでの販売などで、有名ブランドのロゴや登録デザインを無断で真似して法的なトラブルになるのを未然に防げます。
+                            </p>
+                        </div>
+                        <div class="bg-white border border-rose-200 rounded-xl p-2 text-center text-xs font-black text-rose-900">
+                            👕 学校行事やグッズ制作でも権利侵害ゼロ！
+                        </div>
+                    </div>
+
+                    <!-- メリット3 -->
+                    <div class="bg-emerald-50/70 border-2 border-emerald-300 rounded-2xl p-4 space-y-2 flex flex-col justify-between">
+                        <div class="space-y-1.5">
+                            <span class="bg-emerald-600 text-white text-xs font-black px-2.5 py-0.5 rounded-full">メリット ③</span>
+                            <h3 class="font-black text-slate-900 text-base md:text-lg">日常の製品に隠された工夫や企業の戦略が見えてモノづくりの視点が身につく</h3>
+                            <p class="text-xs md:text-sm text-slate-800 font-medium leading-relaxed">
+                                文房具やスマホ、お菓子に付いている「特許取得」「®マーク」に気づけるようになり、「どこにどんな工夫がされているか」という技術者目線で世の中の製品を見られるようになります。
+                            </p>
+                        </div>
+                        <div class="bg-white border border-emerald-200 rounded-xl p-2 text-center text-xs font-black text-emerald-900">
+                            🔍 技術の工夫を見抜き、偽物にも騙されない！
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== SLIDE 11 / 13: 【身近な＆有名な実例】あの人気商品・ゲーム・ロゴの知財ケーススタディ ===== -->
+        <section id="slide-10" class="slide-container hidden">
+            <div class="bg-white border border-slate-200 rounded-2xl p-6 md:p-8 shadow-md space-y-4">
+                <div class="border-b border-slate-200 pb-3 flex items-center justify-between">
+                    <span class="text-blue-600 font-bold tracking-wider text-sm md:text-base">SLIDE 11 / 13</span>
+                    <span class="bg-sky-50 text-sky-700 border border-sky-200 text-xs md:text-sm px-3 py-1 rounded-full font-bold">身近な＆有名な実例</span>
+                </div>
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                    <h2 class="text-xl md:text-3xl font-black text-slate-900 flex items-center gap-2">
+                        <i class="fa-solid fa-newspaper text-blue-600"></i> あの人気商品・ゲーム・ロゴの知財ケーススタディ
+                    </h2>
+                    <span class="text-xs font-bold bg-blue-50 text-blue-800 px-3 py-1 rounded-full border border-blue-200">👇 カードをタップして詳しい仕組みを見よう！</span>
+                </div>
+
+                <!-- 4つの具体例カード -->
+                <div class="grid sm:grid-cols-2 gap-4">
+                    <!-- 実例1 -->
+                    <button type="button" id="case-btn-0" onclick="selectCaseStudy(0)" class="text-left bg-blue-50 border-2 border-blue-500 rounded-2xl p-4 transition shadow-sm space-y-1.5">
+                        <div class="flex items-center justify-between">
+                            <span class="text-2xl">🎮</span>
+                            <span class="bg-blue-600 text-white text-[11px] font-black px-2.5 py-0.5 rounded-full">著作権とルール</span>
+                        </div>
+                        <h3 class="font-black text-slate-900 text-base md:text-lg">① 人気ゲーム会社の「ゲーム実況ガイドライン」</h3>
+                        <p class="text-xs text-slate-700 font-bold">ゲームの映像や音楽にも著作権があるのに、なぜYouTube等で実況動画を出せるの？</p>
+                    </button>
+
+                    <!-- 実例2 -->
+                    <button type="button" id="case-btn-1" onclick="selectCaseStudy(1)" class="text-left bg-slate-50 hover:bg-emerald-50/60 border-2 border-slate-300 rounded-2xl p-4 transition shadow-sm space-y-1.5">
+                        <div class="flex items-center justify-between">
+                            <span class="text-2xl">🍫</span>
+                            <span class="bg-emerald-600 text-white text-[11px] font-black px-2.5 py-0.5 rounded-full">立体商標・意匠権</span>
+                        </div>
+                        <h3 class="font-black text-slate-900 text-base md:text-lg">② 有名飲料の瓶や立体お菓子の形</h3>
+                        <p class="text-xs text-slate-700 font-bold">「きのこ型・たけのこ型チョコ」や「くびれのあるコーラの瓶」の形そのものが守られている！</p>
+                    </button>
+
+                    <!-- 実例3 -->
+                    <button type="button" id="case-btn-2" onclick="selectCaseStudy(2)" class="text-left bg-slate-50 hover:bg-rose-50/60 border-2 border-slate-300 rounded-2xl p-4 transition shadow-sm space-y-1.5">
+                        <div class="flex items-center justify-between">
+                            <span class="text-2xl">👕</span>
+                            <span class="bg-amber-500 text-white text-[11px] font-black px-2.5 py-0.5 rounded-full">商標権・著作権侵害</span>
+                        </div>
+                        <h3 class="font-black text-slate-900 text-base md:text-lg">③ 人気アニメ・スポーツブランドのパロディロゴ無断販売事件</h3>
+                        <p class="text-xs text-slate-700 font-bold">有名ロゴの文字や絵柄を少しもじったTシャツやステッカーをネット販売したら…？</p>
+                    </button>
+
+                    <!-- 実例4 -->
+                    <button type="button" id="case-btn-3" onclick="selectCaseStudy(3)" class="text-left bg-slate-50 hover:bg-indigo-50/60 border-2 border-slate-300 rounded-2xl p-4 transition shadow-sm space-y-1.5">
+                        <div class="flex items-center justify-between">
+                            <span class="text-2xl">✏️</span>
+                            <span class="bg-indigo-600 text-white text-[11px] font-black px-2.5 py-0.5 rounded-full">特許権・実用新案権</span>
+                        </div>
+                        <h3 class="font-black text-slate-900 text-base md:text-lg">④ 消えるボールペンやスマホ操作技術</h3>
+                        <p class="text-xs text-slate-700 font-bold">「摩擦熱でインクが透明になるペン」や「2本指ズーム操作」を支える日本の発明！</p>
+                    </button>
+                </div>
+
+                <!-- 選択した実例の詳しい解説ボックス -->
+                <div id="case-detail-box" class="bg-slate-900 text-white rounded-2xl p-4 md:p-5 border-2 border-blue-400 space-y-1.5">
+                    <div class="flex items-center gap-2">
+                        <span id="case-detail-badge" class="bg-blue-600 text-white text-xs font-black px-2.5 py-0.5 rounded-full">🎮 ① 人気ゲーム会社の「ゲーム実況ガイドライン」</span>
+                    </div>
+                    <p id="case-detail-text" class="text-xs md:text-sm font-bold text-slate-100 leading-relaxed">
+                        ゲームの映像・キャラクター・BGMにはゲーム会社の著作権があります。本来は無断で動画配信できませんが、多くのゲーム会社が「個人の非営利投稿ならOK」「発売直後のネタバレ区間は禁止」などの『動画配信ガイドライン』を公開し、ルールを守ればファンが楽しく実況できる仕組みを作っています。ただし、市販のヒット曲をBGMに勝手に使ったり替え歌を無断公開すると著作権侵害になります！
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== SLIDE 12 / 13: 【理解度チェック】確認4択クイズ（全4問 ＋ Chart.js ドーナツグラフ③） ===== -->
+        <section id="slide-11" class="slide-container hidden">
+            <div class="bg-white border border-slate-200 rounded-2xl p-6 md:p-8 shadow-md space-y-6">
+                <div class="border-b border-slate-200 pb-3 flex items-center justify-between">
+                    <span class="text-blue-600 font-bold tracking-wider text-sm md:text-base">SLIDE 12 / 13</span>
+                    <span class="bg-amber-50 text-amber-800 border border-amber-200 text-xs md:text-sm px-3 py-1 rounded-full font-bold">確認クイズ</span>
+                </div>
+                <h2 class="text-2xl md:text-3xl font-black text-slate-900 flex items-center gap-2">
+                    <i class="fa-solid fa-clipboard-question text-blue-600"></i> 理解度チェック4択クイズ（全4問）
+                </h2>
+
+                <div id="quiz-box" class="space-y-5">
+                    <div class="flex justify-between items-center text-sm text-slate-600 border-b border-slate-200 pb-2">
+                        <span id="quiz-progress-text" class="font-bold">問題 1 / 4</span>
+                        <span id="quiz-score-live" class="font-bold text-blue-600">現在のスコア: 0 点</span>
+                    </div>
+
+                    <h3 id="quiz-question" class="text-lg md:text-2xl font-bold text-slate-900 leading-snug">
+                        質問を読み込み中...
+                    </h3>
+
+                    <div id="quiz-options" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5"></div>
+
+                    <div id="quiz-explanation" class="hidden p-4 rounded-xl border-2 text-base font-medium"></div>
+
+                    <div class="text-right">
+                        <button id="quiz-next-btn" onclick="nextQuizQuestion()" class="hidden bg-blue-600 hover:bg-blue-700 text-white font-bold px-8 py-3.5 rounded-xl shadow text-base transition">
+                            次の問題へ ➔
+                        </button>
+                    </div>
+                </div>
+
+                <!-- クイズ結果画面 -->
+                <div id="quiz-result-box" class="hidden space-y-6 text-center">
+                    <div class="bg-slate-50 p-6 rounded-2xl border border-slate-200 space-y-4">
+                        <h3 class="text-2xl md:text-3xl font-bold text-slate-900">🎉 クイズ終了！結果発表</h3>
+                        <p id="quiz-final-score" class="text-3xl md:text-4xl font-black text-blue-600">4 問中 4 問 正解！ (100点)</p>
+
+                        <!-- Chart.js グラフ③（正答率ドーナツグラフ） -->
+                        <div class="max-w-xs mx-auto h-48 relative">
+                            <canvas id="quiz-chart"></canvas>
+                        </div>
+
+                        <p id="quiz-feedback-msg" class="text-base md:text-lg font-bold text-slate-800">素晴らしい！知的財産権の仕組みをしっかり理解できていますね！</p>
+
+                        <div class="pt-2 flex flex-wrap justify-center gap-3">
+                            <button onclick="restartQuiz()" class="bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold px-6 py-3 rounded-xl text-base transition border border-slate-300">
+                                もう一度挑戦する
+                            </button>
+                            <button onclick="nextSlide()" class="bg-blue-600 hover:bg-blue-700 text-white font-bold px-7 py-3 rounded-xl text-base transition shadow">
+                                今日のまとめへ進む ›
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== SLIDE 13 / 13: 【まとめ】今日の学習セルフチェック ＆ 復習ゲーム ===== -->
+        <section id="slide-12" class="slide-container hidden">
+            <div class="bg-white border border-slate-200 rounded-2xl p-6 md:p-8 shadow-md space-y-5">
+                <div class="border-b border-slate-200 pb-3 flex items-center justify-between">
+                    <span class="text-blue-600 font-bold tracking-wider text-sm md:text-base">SLIDE 13 / 13</span>
+                    <span class="bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs md:text-sm px-3 py-1 rounded-full font-bold">今日のまとめ</span>
+                </div>
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <h2 class="text-2xl md:text-3xl font-black text-slate-900 flex items-center gap-2">
+                        <i class="fa-solid fa-flag-checkered text-emerald-600"></i> 今日のまとめ ＆ 学習セルフチェック
+                    </h2>
+                    <div class="flex gap-2 shrink-0">
+                        <button type="button" onclick="goToSlide(11); restartQuiz();" class="bg-blue-50 hover:bg-blue-100 text-blue-800 font-black px-3.5 py-2 rounded-xl border border-blue-300 transition flex items-center gap-1.5 text-xs md:text-sm">
+                            <i class="fa-solid fa-clipboard-question"></i> クイズに再挑戦
+                        </button>
+                        <button type="button" onclick="goToSlide(0)" class="bg-amber-400 hover:bg-amber-300 text-slate-950 font-black px-4 py-2 rounded-xl border border-amber-500 transition flex items-center gap-1.5 text-xs md:text-sm shadow-xs">
+                            <i class="fa-solid fa-rotate-left"></i> 最初のスライドへ戻る
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 今日の3大まとめカード -->
+                <div class="grid md:grid-cols-3 gap-3.5">
+                    <div class="bg-blue-50/60 border-2 border-blue-200 p-3.5 rounded-2xl space-y-1">
+                        <span class="bg-blue-600 text-white text-xs font-black px-2.5 py-0.5 rounded-full">まとめ ①</span>
+                        <h3 class="font-black text-slate-900 text-base"><ruby>知的財産権<rt>ちてきざいさんけん</rt></ruby>の2本柱</h3>
+                        <p class="text-xs md:text-sm text-slate-700 leading-relaxed">
+                            人間の知的な創造・発明を守る権利は、文化を守る<strong>「著作権（手続き不要）」</strong>と産業を守る<strong>「産業財産権（特許庁へ登録）」</strong>の2つに分かれます。
+                        </p>
+                    </div>
+                    <div class="bg-rose-50/60 border-2 border-rose-200 p-3.5 rounded-2xl space-y-1">
+                        <span class="bg-rose-600 text-white text-xs font-black px-2.5 py-0.5 rounded-full">まとめ ②</span>
+                        <h3 class="font-black text-slate-900 text-base"><ruby>著作権<rt>ちょさくけん</rt></ruby>とマーク・罰則</h3>
+                        <p class="text-xs md:text-sm text-slate-700 leading-relaxed">
+                            SNSでの無断転載や違法ダウンロード、友人への番組コピーはNG。侵害には重い罰則があり、正しく利用することで文化が発展します。
+                        </p>
+                    </div>
+                    <div class="bg-amber-50/60 border-2 border-amber-200 p-3.5 rounded-2xl space-y-1">
+                        <span class="bg-amber-500 text-white text-xs font-black px-2.5 py-0.5 rounded-full">まとめ ③</span>
+                        <h3 class="font-black text-slate-900 text-base"><ruby>産業財産権<rt>さんぎょうざいさんけん</rt></ruby>の4種類と実例</h3>
+                        <p class="text-xs md:text-sm text-slate-700 leading-relaxed">
+                            <strong>特許権・実用新案権・意匠権・商標権</strong>が、スマホ・お菓子・文房具など身近な製品の技術やデザイン、ブランドを守っています。
+                        </p>
+                    </div>
+                </div>
+
+                <!-- タップしてチェックできる4項目のセルフチェックリスト -->
+                <div class="bg-slate-50 p-4 rounded-2xl border-2 border-slate-200 space-y-2.5">
+                    <p class="text-xs md:text-sm font-bold text-slate-700">
+                        👇 今日の学習を振り返り、できるようになった項目を<strong>タップしてチェック</strong>しよう！
+                    </p>
+                    <div class="grid sm:grid-cols-2 gap-2.5">
+                        <button type="button" onclick="toggleCheckItem(this)" class="check-item text-left bg-white hover:bg-emerald-50 border-2 border-slate-300 rounded-xl p-3 font-bold text-slate-800 flex items-center gap-3 transition text-xs md:text-sm">
+                            <i class="fa-regular fa-square text-xl text-slate-400 check-icon"></i>
+                            <span>① 著作権と産業財産権の違い（登録の要否など）を説明できる</span>
+                        </button>
+                        <button type="button" onclick="toggleCheckItem(this)" class="check-item text-left bg-white hover:bg-emerald-50 border-2 border-slate-300 rounded-xl p-3 font-bold text-slate-800 flex items-center gap-3 transition text-xs md:text-sm">
+                            <i class="fa-regular fa-square text-xl text-slate-400 check-icon"></i>
+                            <span>② SNSや学校生活での著作権の◯×ケースを正しく判断できる</span>
+                        </button>
+                        <button type="button" onclick="toggleCheckItem(this)" class="check-item text-left bg-white hover:bg-emerald-50 border-2 border-slate-300 rounded-xl p-3 font-bold text-slate-800 flex items-center gap-3 transition text-xs md:text-sm">
+                            <i class="fa-regular fa-square text-xl text-slate-400 check-icon"></i>
+                            <span>③ 産業財産権の4つの権利と保護期間・身近な製品の例がわかった</span>
+                        </button>
+                        <button type="button" onclick="toggleCheckItem(this)" class="check-item text-left bg-white hover:bg-emerald-50 border-2 border-slate-300 rounded-xl p-3 font-bold text-slate-800 flex items-center gap-3 transition text-xs md:text-sm">
+                            <i class="fa-regular fa-square text-xl text-slate-400 check-icon"></i>
+                            <span>④ 自身と他者の作品・アイデアを守る大切さを今後の生活に活かせる</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 復習ミニゲーム「IP CATCH!」リンクバナー -->
+                <div class="bg-gradient-to-r from-sky-600 via-blue-600 to-indigo-600 rounded-2xl p-4 md:p-5 text-white shadow-lg border-2 border-sky-300 flex flex-col sm:flex-row items-center justify-between gap-4">
+                    <div class="flex items-center gap-3.5 text-center sm:text-left">
+                        <div class="w-12 h-12 rounded-2xl bg-white/20 border border-white/30 flex items-center justify-center shrink-0 hidden sm:flex">
+                            <i class="fa-solid fa-gamepad text-2xl text-amber-300"></i>
+                        </div>
+                        <div class="space-y-0.5">
+                            <div class="inline-block bg-amber-400 text-slate-950 text-[11px] font-black px-2.5 py-0.5 rounded-full">
+                                🎮 仕上げの30秒ミニゲーム！
+                            </div>
+                            <h3 class="text-base md:text-lg font-black leading-tight">
+                                IP CATCH! — 4つの<ruby>産業財産権<rt>さんぎょうざいさんけん</rt></ruby> 30秒仕分けチャレンジ
+                            </h3>
+                            <p class="text-xs md:text-sm text-sky-100 font-bold">
+                                身近な商品を「特許権・実用新案権・意匠権・商標権」のカゴに仕分けてハイスコアと称号を目指そう！
+                            </p>
+                        </div>
+                    </div>
+
+                    <a href="https://y05248266-create.github.io/sanngyouzaisannkenn/" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto bg-amber-400 hover:bg-amber-300 active:scale-95 text-slate-950 font-black px-6 py-3.5 rounded-xl shadow-md border-2 border-amber-200 transition flex items-center justify-center gap-2 text-sm md:text-base shrink-0">
+                        <i class="fa-solid fa-play"></i>
+                        <span>ゲームに挑戦する</span>
+                        <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ==================== 固定フッター ==================== -->
+    <footer class="bg-white/95 backdrop-blur border-t-2 border-slate-200 px-4 py-3 sticky bottom-0 z-40 shadow-md">
+        <div class="max-w-7xl mx-auto flex items-center justify-between gap-3">
+            <button id="prev-btn" onclick="prevSlide()" class="bg-slate-100 hover:bg-slate-200 active:scale-95 text-slate-800 font-bold px-5 py-3.5 rounded-xl text-base border-2 border-slate-300 transition disabled:opacity-40 disabled:cursor-not-allowed flex items-center gap-2 shrink-0">
+                <i class="fa-solid fa-chevron-left"></i> <span>前へ</span>
+            </button>
+
+            <div class="flex-1 max-w-md mx-2">
+                <div class="flex justify-between text-xs md:text-sm text-slate-600 font-bold mb-1">
+                    <span>学習の進み具合</span>
+                    <span id="slide-num-indicator">1 / 13</span>
+                </div>
+                <div class="w-full bg-slate-200 rounded-full h-2.5 overflow-hidden">
+                    <div id="progress-bar" class="bg-blue-600 h-2.5 rounded-full transition-all duration-300" style="width: 7.7%;"></div>
+                </div>
+            </div>
+
+            <button id="next-btn" onclick="nextSlide()" class="bg-blue-600 hover:bg-blue-700 active:scale-95 text-white font-black px-8 md:px-10 py-3.5 rounded-xl text-base md:text-lg transition shadow-lg flex items-center gap-2 shrink-0">
+                <span>次へ</span> <i class="fa-solid fa-chevron-right"></i>
+            </button>
+            <button id="footer-restart-btn" onclick="goToSlide(0)" class="hidden bg-amber-400 hover:bg-amber-300 active:scale-95 text-slate-950 font-black px-6 md:px-8 py-3.5 rounded-xl text-base md:text-lg transition shadow-lg border-2 border-amber-500 items-center gap-2 shrink-0">
+                <i class="fa-solid fa-rotate-left"></i> <span>最初のスライドへ戻る</span>
+            </button>
+        </div>
+    </footer>
+
+    <!-- ==================== JavaScript メインロジック ==================== -->
+    <script>
+        // ---------- 1. スライド切り替えロジック (全13スライド) ----------
+        let currentSlide = 0;
+        const totalSlides = 13;
+
+        let penaltyChartInstance = null;
+        let durationChartInstance = null;
+        let quizChartInstance = null;
+
+        function goToSlide(index) {
+            if (index >= 0 && index < totalSlides) {
+                currentSlide = index;
+                updateSlideUI();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        }
+
+        function updateSlideUI() {
+            for (let i = 0; i < totalSlides; i++) {
+                const slide = document.getElementById(`slide-${i}`);
+                if (slide) {
+                    slide.classList.add('hidden');
+                    slide.classList.remove('slide-active');
+                }
+            }
+
+            const activeSlide = document.getElementById(`slide-${currentSlide}`);
+            if (activeSlide) {
+                activeSlide.classList.remove('hidden');
+                setTimeout(() => activeSlide.classList.add('slide-active'), 10);
+            }
+
+            document.getElementById('slide-select').value = currentSlide;
+            document.getElementById('slide-num-indicator').innerText = `${currentSlide + 1} / ${totalSlides}`;
+            const progressPercent = ((currentSlide + 1) / totalSlides) * 100;
+            document.getElementById('progress-bar').style.width = `${progressPercent}%`;
+
+            document.getElementById('prev-btn').disabled = (currentSlide === 0);
+
+            const nextBtn = document.getElementById('next-btn');
+            const restartBtn = document.getElementById('footer-restart-btn');
+            if (currentSlide === totalSlides - 1) {
+                nextBtn.classList.add('hidden');
+                restartBtn.classList.remove('hidden');
+                restartBtn.classList.add('flex');
+            } else {
+                nextBtn.classList.remove('hidden');
+                restartBtn.classList.add('hidden');
+                restartBtn.classList.remove('flex');
+            }
+
+            if (currentSlide === 6) {
+                if (!penaltyChartInstance) initPenaltyChart();
+                else penaltyChartInstance.resize();
+            }
+            if (currentSlide === 8) {
+                if (!durationChartInstance) initDurationChart();
+                else durationChartInstance.resize();
+                updateElapsedSim();
+            }
+        }
+
+        function nextSlide() {
+            if (currentSlide < totalSlides - 1) {
+                currentSlide++;
+                updateSlideUI();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        }
+
+        function prevSlide() {
+            if (currentSlide > 0) {
+                currentSlide--;
+                updateSlideUI();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT') return;
+            if (e.key === 'ArrowRight') nextSlide();
+            if (e.key === 'ArrowLeft') prevSlide();
+        });
+
+        document.getElementById('slide-select').addEventListener('change', (e) => {
+            currentSlide = parseInt(e.target.value, 10);
+            updateSlideUI();
+        });
+
+        document.getElementById('fullscreen-btn').addEventListener('click', () => {
+            if (!document.fullscreenElement) {
+                document.documentElement.requestFullscreen().catch(() => {});
+            } else if (document.exitFullscreen) {
+                document.exitFullscreen();
+            }
+        });
+
+
+        // ---------- 2. Slide 6: 体験ラボ① 身近な著作権◯×ジャッジ（厳選10問） ----------
+        const OX_CASES = [
+            {
+                cat: "技術の授業",
+                text: "技術の授業で作る作品にアニメの人気キャラクターを無断で使いたい。問題ない？",
+                ans: false,
+                explain: "【× 違反・許可が必要】個人で楽しむ範囲を超えたり、他人のキャラクターを勝手に使うには著作権者の許可が必要です。"
+            },
+            {
+                cat: "作品展への出品",
+                text: "技術の授業で作った本立てにアニメキャラを描き、市内の作品展に出品した。問題ない？",
+                ans: false,
+                explain: "【× 違反・許可が必要】学校の授業内での利用は例外で認められますが、学校外の「市内の作品展」に出品・展示する場合は許可が必要です。"
+            },
+            {
+                cat: "SNS・Web公開",
+                text: "友だちがアニメキャラにひげを描き足してWebページに載せた。法律上問題ない？",
+                ans: false,
+                explain: "【× 違反・許可が必要】勝手に描き足すこと（翻案権・同一性保持権の侵害）や、無断でWebに公開すること（公衆送信権の侵害）は法律違反です。"
+            },
+            {
+                cat: "創作と年齢",
+                text: "5歳の妹が自分で考えたキャラクターを画用紙に描いた。妹にも著作権はある？",
+                ans: true,
+                explain: "【◯ その通り（ある）】著作権は年齢やプロ・アマに関係なく、オリジナルの創作をした瞬間に自動で発生します！"
+            },
+            {
+                cat: "フリー素材",
+                text: "ネット上で「著作権フリー」と書いたイラストを見つけた場合でも、利用規約の確認は必要？",
+                ans: true,
+                explain: "【◯ その通り（必要）】「著作権フリー」と書かれていても著作権が放棄されたわけではなく、多くは「商用利用禁止」「加工禁止」などの利用規約があります。"
+            },
+            {
+                cat: "部活・文化祭",
+                text: "部活の先輩が感情や表現を込めて創作したオリジナルダンスは、著作権法で保護される？",
+                ans: true,
+                explain: "【◯ その通り（保護される）】独自の振り付けを創作したオリジナルダンスは「舞踊の著作物」として著作権法で保護されます。"
+            },
+            {
+                cat: "学校の宿題",
+                text: "夏休みの宿題の読書感想文を、本に書かれている内容を丸写しして提出した。問題ない？",
+                ans: false,
+                explain: "【× 違反（盗作・著作権侵害）】他人の文章を自分の文章のように丸写しするのは盗作であり、正しい「引用」のルールにも反します。"
+            },
+            {
+                cat: "音楽ダウンロード",
+                text: "違法配信の音楽と知っていたが、個人で利用するだけなので自分のPCにダウンロードした。問題ない？",
+                ans: false,
+                explain: "【× 違反（違法ダウンロード）】違法にアップロードされた音楽や映像と知りながらダウンロードする行為は、私的利用でも法律違反です。"
+            },
+            {
+                cat: "番組のコピー",
+                text: "テレビ番組を録画したが、都合で見られなかった友人にコピーしてあげた（複製して渡した）。売ったわけではないので問題ない？",
+                ans: false,
+                explain: "【× 違反】私的使用のための複製（コピー）が許されるのは「自分や家族など限られた範囲」のみです。たとえ無料でも友人にコピーして渡すのはNGです。"
+            },
+            {
+                cat: "SNSアイコン",
+                text: "SNSのトップ画（アイコン）に自分の好きなキャラクターや芸能人の写真を無断で使用した。問題ない？",
+                ans: false,
+                explain: "【× 違反】無断でネット上にアイコンとして公開する行為は著作権（および芸能人の場合は肖像権・パブリシティ権）の侵害になります。"
+            }
+        ];
+
+        let oxCurrentIdx = 0;
+        let oxAnswered = Array(OX_CASES.length).fill(null);
+
+        function renderOxNavDots() {
+            const container = document.getElementById('ox-nav-dots');
+            if (!container) return;
+            container.innerHTML = '';
+            OX_CASES.forEach((_, idx) => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                let cls = 'w-8 h-8 rounded-full font-black text-xs border-2 transition ';
+                if (idx === oxCurrentIdx) {
+                    cls += 'bg-blue-600 text-white border-blue-800 scale-110 shadow';
+                } else if (oxAnswered[idx] === true) {
+                    cls += 'bg-emerald-100 text-emerald-800 border-emerald-400';
+                } else if (oxAnswered[idx] === false) {
+                    cls += 'bg-rose-100 text-rose-800 border-rose-400';
+                } else {
+                    cls += 'bg-slate-100 text-slate-600 border-slate-300';
+                }
+                btn.className = cls;
+                btn.innerText = idx + 1;
+                btn.onclick = () => {
+                    oxCurrentIdx = idx;
+                    loadOxCase();
+                };
+                container.appendChild(btn);
+            });
+        }
+
+        function loadOxCase() {
+            const c = OX_CASES[oxCurrentIdx];
+            document.getElementById('ox-q-num').innerText = `ケース ${oxCurrentIdx + 1} / ${OX_CASES.length}`;
+            document.getElementById('ox-q-category').innerText = c.cat;
+            document.getElementById('ox-q-text').innerText = c.text;
+
+            const fb = document.getElementById('ox-feedback');
+            fb.className = 'hidden p-3.5 rounded-xl border-2 text-xs md:text-sm font-bold leading-relaxed';
+
+            document.getElementById('ox-btn-o').disabled = false;
+            document.getElementById('ox-btn-x').disabled = false;
+
+            document.getElementById('ox-stamp-area').innerHTML = `
+                <svg viewBox="0 0 120 120" class="w-28 h-28 opacity-40">
+                    <circle cx="60" cy="60" r="50" fill="none" stroke="#94a3b8" stroke-width="4" stroke-dasharray="6 4"/>
+                    <text x="60" y="66" text-anchor="middle" font-size="16" font-weight="900" fill="#cbd5e1">判定待ち</text>
+                </svg>
+            `;
+            renderOxNavDots();
+        }
+
+        function judgeOx(userChoice) {
+            const c = OX_CASES[oxCurrentIdx];
+            const isCorrect = (userChoice === c.ans);
+            oxAnswered[oxCurrentIdx] = isCorrect;
+
+            document.getElementById('ox-btn-o').disabled = true;
+            document.getElementById('ox-btn-x').disabled = true;
+
+            const correctCount = oxAnswered.filter(v => v === true).length;
+            document.getElementById('ox-score-badge').innerText = `正解数: ${correctCount} / ${OX_CASES.length}`;
+
+            const fb = document.getElementById('ox-feedback');
+            if (isCorrect) {
+                fb.innerHTML = `⭕ <strong>大正解！</strong> ${c.explain}`;
+                fb.className = 'p-3.5 rounded-xl border-2 text-xs md:text-sm font-bold leading-relaxed bg-emerald-50 border-emerald-400 text-emerald-950 block';
+            } else {
+                fb.innerHTML = `❌ <strong>惜しい！</strong> ${c.explain}`;
+                fb.className = 'p-3.5 rounded-xl border-2 text-xs md:text-sm font-bold leading-relaxed bg-rose-50 border-rose-400 text-rose-950 block';
+            }
+
+            const stampColor = c.ans ? '#10b981' : '#f43f5e';
+            const stampLabel = c.ans ? 'OK ◯' : 'NG ×';
+            document.getElementById('ox-stamp-area').innerHTML = `
+                <svg viewBox="0 0 120 120" class="w-28 h-28 animate-pop">
+                    <circle cx="60" cy="60" r="50" fill="none" stroke="${stampColor}" stroke-width="6"/>
+                    <circle cx="60" cy="60" r="42" fill="none" stroke="${stampColor}" stroke-width="2"/>
+                    <text x="60" y="66" text-anchor="middle" font-size="22" font-weight="900" fill="${stampColor}">${stampLabel}</text>
+                </svg>
+            `;
+            renderOxNavDots();
+        }
+
+        function nextOxCase() {
+            oxCurrentIdx = (oxCurrentIdx + 1) % OX_CASES.length;
+            loadOxCase();
+        }
+
+        function resetOxLab() {
+            oxCurrentIdx = 0;
+            oxAnswered = Array(OX_CASES.length).fill(null);
+            document.getElementById('ox-score-badge').innerText = `正解数: 0 / ${OX_CASES.length}`;
+            loadOxCase();
+        }
+
+
+        // ---------- 3. Slide 7: Chart.js グラフ①（個人と法人の罰金上限比較） ----------
+        function initPenaltyChart() {
+            const ctx = document.getElementById('penalty-chart');
+            if (!ctx) return;
+            penaltyChartInstance = new Chart(ctx.getContext('2d'), {
+                type: 'bar',
+                data: {
+                    labels: ['個人（1,000万円以下）', '法人（3億円以下）'],
+                    datasets: [{
+                        label: '罰金上限（万円）',
+                        data: [1000, 30000],
+                        backgroundColor: ['#f43f5e', '#be123c'],
+                        borderRadius: 8,
+                        barThickness: 32
+                    }]
+                },
+                options: {
+                    indexAxis: 'y',
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { display: false } },
+                    scales: {
+                        x: {
+                            beginAtZero: true,
+                            ticks: { font: { family: 'Noto Sans JP', size: 11, weight: 'bold' } }
+                        },
+                        y: {
+                            ticks: { font: { family: 'Noto Sans JP', size: 11, weight: 'bold' } }
+                        }
+                    }
+                }
+            });
+        }
+
+
+        // ---------- 4. Slide 8: スマートフォンで見る！4つの権利の図式マップ連動 ----------
+        const IP_MAP_DATA = {
+            patent: {
+                stroke: "#93c5fd",
+                text: "💡 【① 特許権】ハイライト中：リチウムイオン電池に関する発明や、画面操作インターフェイス（ズーム・回転等）に関する発明、ゲームプログラムの発明などを保護します！（出願から20年、一部出願から25年）"
+            },
+            utility: {
+                stroke: "#7dd3fc",
+                text: "🔧 【② 実用新案権】ハイライト中：電話機の構造に関する考案、押しやすいボタンの配置や内部構造など、物品の構造・形状の考案を保護します！（出願から10年）"
+            },
+            design: {
+                stroke: "#6ee7b7",
+                text: "🎨 【③ 意匠権】ハイライト中：電話機をスマートにした外観の形状やカメラ配置、模様、色彩に関するデザイン、建築物や画像のデザインなどを保護します！（登録から始まり、出願から最長25年で終了）"
+            },
+            trademark: {
+                stroke: "#fde047",
+                text: "® 【④ 商標権】ハイライト中：電話機メーカーやキャリア各社が自社製品の信用保持のため製品や包装に表示するロゴマークなど、商品やサービスに使用するマークを保護します！（登録から10年、更新あり）"
+            }
+        };
+
+        function highlightIpPart(key) {
+            const keys = ['patent', 'utility', 'design', 'trademark'];
+            keys.forEach(k => {
+                const rect = document.getElementById(`map-rect-${k}`);
+                const part = document.getElementById(`phone-part-${k}`);
+                if (rect) {
+                    rect.setAttribute('stroke-width', k === key ? '4.5' : '1.5');
+                    rect.setAttribute('opacity', k === key ? '1' : '0.65');
+                }
+                if (part) {
+                    part.setAttribute('opacity', k === key ? '1' : '0.45');
+                }
+            });
+            const bar = document.getElementById('ip-highlight-bar');
+            if (bar && IP_MAP_DATA[key]) {
+                bar.innerText = IP_MAP_DATA[key].text;
+            }
+        }
+
+
+        // ---------- 5. Slide 9: 保護期間比較グラフ② ＆ 経過年数シミュレーター ----------
+        function initDurationChart() {
+            const ctx = document.getElementById('duration-chart');
+            if (!ctx) return;
+            durationChartInstance = new Chart(ctx.getContext('2d'), {
+                type: 'bar',
+                data: {
+                    labels: ['実用新案権', '商標権(更新可)', '特許権', '意匠権(最長)'],
+                    datasets: [{
+                        label: '保護期間（年）',
+                        data: [10, 10, 20, 25],
+                        backgroundColor: ['#0284c7', '#f59e0b', '#2563eb', '#10b981'],
+                        borderRadius: 6,
+                        barThickness: 26
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { display: false } },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            max: 30,
+                            ticks: { font: { family: 'Noto Sans JP', size: 10, weight: 'bold' } }
+                        },
+                        x: {
+                            ticks: { font: { family: 'Noto Sans JP', size: 10, weight: 'bold' } }
+                        }
+                    }
+                }
+            });
+        }
+
+        function updateElapsedSim() {
+            const slider = document.getElementById('elapsed-year-slider');
+            if (!slider) return;
+            const y = parseInt(slider.value, 10);
+
+            document.getElementById('elapsed-year-pill').innerText = `📅 出願から ${y} 年目`;
+            document.getElementById('elapsed-year-label').innerText = `${y} 年経過`;
+
+            // 特許権（20年）
+            const pCard = document.getElementById('status-card-patent');
+            const pBadge = document.getElementById('badge-patent');
+            const pDesc = document.getElementById('desc-patent');
+            if (y <= 20) {
+                pCard.className = 'rounded-xl p-3 border-2 transition space-y-1 bg-blue-950/80 border-blue-400 text-white';
+                pBadge.className = 'px-2 py-0.5 rounded-full text-[10px] bg-blue-600 text-white';
+                pBadge.innerText = '保護中（有効）';
+                pDesc.innerText = y === 20 ? '今年で20年の保護期間が満了します' : `残り ${20 - y} 年間、独占して守られます`;
+            } else {
+                pCard.className = 'rounded-xl p-3 border-2 transition space-y-1 bg-slate-800/70 border-slate-600 text-slate-400';
+                pBadge.className = 'px-2 py-0.5 rounded-full text-[10px] bg-slate-600 text-slate-200';
+                pBadge.innerText = '期間終了';
+                pDesc.innerText = '期間終了（社会に公開され誰でも使える）';
+            }
+
+            // 実用新案権（10年）
+            const uCard = document.getElementById('status-card-utility');
+            const uBadge = document.getElementById('badge-utility');
+            const uDesc = document.getElementById('desc-utility');
+            if (y <= 10) {
+                uCard.className = 'rounded-xl p-3 border-2 transition space-y-1 bg-sky-950/80 border-sky-400 text-white';
+                uBadge.className = 'px-2 py-0.5 rounded-full text-[10px] bg-sky-600 text-white';
+                uBadge.innerText = '保護中（有効）';
+                uDesc.innerText = y === 10 ? '今年で10年の保護期間が満了します' : `残り ${10 - y} 年間、構造の工夫を守れます`;
+            } else {
+                uCard.className = 'rounded-xl p-3 border-2 transition space-y-1 bg-slate-800/70 border-slate-600 text-slate-400';
+                uBadge.className = 'px-2 py-0.5 rounded-full text-[10px] bg-slate-600 text-slate-200';
+                uBadge.innerText = '期間終了';
+                uDesc.innerText = '期間終了（誰でも使える状態）';
+            }
+
+            // 意匠権（25年）
+            const dCard = document.getElementById('status-card-design');
+            const dBadge = document.getElementById('badge-design');
+            const dDesc = document.getElementById('desc-design');
+            if (y <= 25) {
+                dCard.className = 'rounded-xl p-3 border-2 transition space-y-1 bg-emerald-950/80 border-emerald-400 text-white';
+                dBadge.className = 'px-2 py-0.5 rounded-full text-[10px] bg-emerald-600 text-white';
+                dBadge.innerText = '保護中（有効）';
+                dDesc.innerText = y === 25 ? '今年で最長25年の保護期間が満了します' : `残り ${25 - y} 年間、デザインを守れます`;
+            } else {
+                dCard.className = 'rounded-xl p-3 border-2 transition space-y-1 bg-slate-800/70 border-slate-600 text-slate-400';
+                dBadge.className = 'px-2 py-0.5 rounded-full text-[10px] bg-slate-600 text-slate-200';
+                dBadge.innerText = '期間終了';
+                dDesc.innerText = '期間終了（誰でも使える状態）';
+            }
+
+            // 商標権（10年＋更新あり）
+            const tCard = document.getElementById('status-card-trademark');
+            const tBadge = document.getElementById('badge-trademark');
+            const tDesc = document.getElementById('desc-trademark');
+            tCard.className = 'rounded-xl p-3 border-2 transition space-y-1 bg-amber-950/80 border-amber-400 text-white';
+            tBadge.className = 'px-2 py-0.5 rounded-full text-[10px] bg-amber-500 text-slate-950';
+            if (y <= 10) {
+                tBadge.innerText = '保護中（初回10年）';
+                tDesc.innerText = '10年ごとの更新手続きで継続可能！';
+            } else {
+                const renewals = Math.floor((y - 1) / 10);
+                tBadge.innerText = `更新で継続中（${renewals}回更新）`;
+                tDesc.innerText = '更新手続きをすれば半永久的にブランドを守れる！';
+            }
+
+            // まとめメッセージ
+            const summaryBar = document.getElementById('elapsed-summary-bar');
+            if (y <= 10) {
+                summaryBar.innerText = `💡 ${y}年目：4つすべての産業財産権が有効で、技術・構造・デザイン・ロゴが鉄壁に守られています！`;
+            } else if (y <= 20) {
+                summaryBar.innerText = `💡 ${y}年目：実用新案権（10年）は終了しましたが、特許権・意匠権・商標権は有効です！`;
+            } else if (y <= 25) {
+                summaryBar.innerText = `💡 ${y}年目：特許権（20年）も終了して技術は公開されましたが、意匠権と商標権（更新）がブランドを守っています！`;
+            } else {
+                summaryBar.innerText = `💡 ${y}年目：特許・実用新案・意匠はすべて期間終了しましたが、「商標権」は更新すれば半永久的に守れます！`;
+            }
+        }
+
+        const elapsedSliderEl = document.getElementById('elapsed-year-slider');
+        if (elapsedSliderEl) elapsedSliderEl.addEventListener('input', updateElapsedSim);
+
+
+        // ---------- 6. Slide 11: 身近な＆有名な実例ケーススタディ ----------
+        const CASE_STUDIES = [
+            {
+                badge: "🎮 ① 人気ゲーム会社の「ゲーム実況ガイドライン」（著作権とルール）",
+                badgeCls: "bg-blue-600 text-white text-xs font-black px-2.5 py-0.5 rounded-full",
+                borderCls: "border-blue-400",
+                text: "ゲームの映像・キャラクター・BGMにはゲーム会社の著作権があります。本来は無断で動画配信できませんが、多くのゲーム会社が「個人の非営利投稿ならOK」「発売直後のネタバレ区間は禁止」などの『動画配信ガイドライン』を公開し、ルールを守ればファンが楽しく実況できる仕組みを作っています。ただし、市販のヒット曲をBGMに勝手に使ったり替え歌を無断公開すると著作権侵害になります！"
+            },
+            {
+                badge: "🍫 ② 有名飲料の瓶や立体お菓子の形（立体商標・意匠権）",
+                badgeCls: "bg-emerald-600 text-white text-xs font-black px-2.5 py-0.5 rounded-full",
+                borderCls: "border-emerald-400",
+                text: "スーパーやコンビニで売られている「きのこ型・たけのこ型の有名チョコ菓子」や「くびれのある特徴的なコーラの瓶」などは、文字だけでなくその『立体的な形そのもの』が意匠権や立体商標として登録されています。そのため、他社がそっくりな形のお菓子や容器を作って販売することは法律で禁止されています！"
+            },
+            {
+                badge: "👕 ③ 人気アニメ・スポーツブランドのパロディロゴ無断販売事件（商標権・著作権侵害）",
+                badgeCls: "bg-amber-500 text-white text-xs font-black px-2.5 py-0.5 rounded-full",
+                borderCls: "border-amber-400",
+                text: "有名なスポーツブランドやカフェ、人気アニメのロゴマークの文字や絵柄を少しだけもじった『パロディTシャツ・ステッカー・スマホケース』をフリマアプリやネットショップで勝手に販売し、商標権侵害や著作権侵害で逮捕・書類送検される事件が実際に起きています。『ちょっと変えたからセーフ』は通用しません！"
+            },
+            {
+                badge: "✏️ ④ 消えるボールペンやスマホ操作技術（特許権・実用新案権）",
+                badgeCls: "bg-indigo-600 text-white text-xs font-black px-2.5 py-0.5 rounded-full",
+                borderCls: "border-indigo-400",
+                text: "みんなが筆箱に入れている「摩擦熱でインクが透明になる消えるボールペン」「芯が折れないシャープペンシル」や、スマホの「2本指で画面を拡大・回転する操作技術」などは、日本のメーカーが取得した特許権や実用新案権によって技術と工夫が守られ、世界中で大ヒットしています！"
+            }
+        ];
+
+        function selectCaseStudy(idx) {
+            for (let i = 0; i < 4; i++) {
+                const btn = document.getElementById(`case-btn-${i}`);
+                if (i === idx) {
+                    btn.className = 'text-left bg-blue-50 border-2 border-blue-500 rounded-2xl p-4 transition shadow-sm space-y-1.5';
+                } else {
+                    btn.className = 'text-left bg-slate-50 hover:bg-slate-100 border-2 border-slate-300 rounded-2xl p-4 transition shadow-sm space-y-1.5';
+                }
+            }
+            const item = CASE_STUDIES[idx];
+            const box = document.getElementById('case-detail-box');
+            box.className = `bg-slate-900 text-white rounded-2xl p-4 md:p-5 border-2 ${item.borderCls} space-y-1.5`;
+            const badgeEl = document.getElementById('case-detail-badge');
+            badgeEl.className = item.badgeCls;
+            badgeEl.innerText = item.badge;
+            document.getElementById('case-detail-text').innerText = item.text;
+        }
+
+
+        // ---------- 7. Slide 12: 理解度チェック4択クイズ（全4問） ----------
+        const QUIZ_DATA = [
+            {
+                question: "【問1】 人間の知的な創造活動や発明から生み出された成果を守る「知的財産権」の2つの大きな柱は何と何ですか？",
+                options: [
+                    "1. 著作権 と 産業財産権",
+                    "2. 特許権 と 意匠権",
+                    "3. Cマーク と Rマーク",
+                    "4. 肖像権 と プライバシー権"
+                ],
+                answer: 0,
+                explanation: "知的財産権は大きく分けて、文化的な作品を守る「著作権」と、産業の発展に関わる「産業財産権」の2つの柱があります！",
+                hint: "スライド2のツリー図を思い出そう！"
+            },
+            {
+                question: "【問2】 日常の著作権ルールについて、法律上「問題ない（許諾不要でできる）」行動はどれでしょう？",
+                options: [
+                    "1. 録画したテレビ番組を、見られなかった友人に無料でコピーして渡す",
+                    "2. 違法アップロードされた音楽と知りながら、個人で聴くためにPCにダウンロードする",
+                    "3. 5歳の妹が自分で描いたオリジナルキャラクターの著作権を主張する",
+                    "4. アニメキャラクターにひげを描き足して自分のWebページに公開する"
+                ],
+                answer: 2,
+                explanation: "著作権は年齢に関係なく、創作した瞬間に自動で発生します。友人への番組コピー・違法ダウンロード・無断改変とネット公開はいずれも違反です！",
+                hint: "スライド6の◯×ジャッジを思い出そう！"
+            },
+            {
+                question: "【問3】 スマートフォンの「スマートな外観形状やカメラ配置、色彩などのデザイン」を守る産業財産権はどれでしょう？",
+                options: [
+                    "1. 特許権",
+                    "2. 実用新案権",
+                    "3. 意匠権",
+                    "4. 商標権"
+                ],
+                answer: 2,
+                explanation: "物品・建築物・画像などの見た目やデザインを守る権利は「意匠権」（出願から最長25年）です！",
+                hint: "スライド8のスマホ図式マップの右上を確認しよう！"
+            },
+            {
+                question: "【問4】 商品のロゴマークやサービス名の右上に付いている「®マーク」の意味として正しいものはどれでしょう？",
+                options: [
+                    "1. 著作権（Copyright）があるという意味のマーク",
+                    "2. 特許庁に登録済みの商標（登録商標）であるという意味のマーク",
+                    "3. 誰でも自由にコピーして販売してよいという意味のマーク",
+                    "4. 発売から10年が過ぎて権利が切れたという意味のマーク"
+                ],
+                answer: 1,
+                explanation: "®マーク（Registered Trademark）は「特許庁に登録済みの商標です」という意味で、企業の信用やブランドを守っています！",
+                hint: "スライド4のCマークとRマークの違いを確認しよう！"
+            }
+        ];
+
+        let currentQuizIdx = 0;
+        let quizScore = 0;
+
+        function loadQuizQuestion() {
+            const quiz = QUIZ_DATA[currentQuizIdx];
+            document.getElementById('quiz-progress-text').innerText = `問題 ${currentQuizIdx + 1} / ${QUIZ_DATA.length}`;
+            document.getElementById('quiz-score-live').innerText = `現在のスコア: ${quizScore * 25} 点`;
+            document.getElementById('quiz-question').innerText = quiz.question;
+
+            const optionsBox = document.getElementById('quiz-options');
+            optionsBox.innerHTML = '';
+
+            const explanationEl = document.getElementById('quiz-explanation');
+            explanationEl.className = 'hidden p-4 rounded-xl border-2 text-base font-medium';
+            document.getElementById('quiz-next-btn').classList.add('hidden');
+
+            quiz.options.forEach((optText, optIdx) => {
+                const btn = document.createElement('button');
+                btn.className = 'w-full text-left bg-slate-50 hover:bg-blue-50 active:scale-98 text-slate-900 font-bold p-4 rounded-xl border-2 border-slate-300 hover:border-blue-500 transition flex items-center justify-between group shadow-sm text-base';
+                btn.innerHTML = `<span>${optText}</span><i class="fa-solid fa-chevron-right text-sm text-blue-600 group-hover:translate-x-1 transition-transform"></i>`;
+                btn.onclick = () => answerQuiz(optIdx);
+                optionsBox.appendChild(btn);
+            });
+        }
+
+        function answerQuiz(selectedOptionIdx) {
+            const quiz = QUIZ_DATA[currentQuizIdx];
+            const explanationEl = document.getElementById('quiz-explanation');
+            const optionsBox = document.getElementById('quiz-options');
+
+            const buttons = optionsBox.querySelectorAll('button');
+            buttons.forEach((btn, idx) => {
+                btn.disabled = true;
+                if (idx === quiz.answer) {
+                    btn.classList.add('border-emerald-500', 'bg-emerald-50');
+                }
+            });
+
+            if (selectedOptionIdx === quiz.answer) {
+                quizScore++;
+                explanationEl.innerHTML = `⭕ <strong>大正解！</strong> ${quiz.explanation}`;
+                explanationEl.className = 'p-4 rounded-xl border-2 text-base font-bold bg-emerald-50 border-emerald-400 text-emerald-950 block';
+            } else {
+                explanationEl.innerHTML = `💡 <strong>惜しい！ヒント：</strong> ${quiz.hint}<br><span class="text-sm font-normal mt-1 inline-block">（正解は「${quiz.options[quiz.answer]}」です。${quiz.explanation}）</span>`;
+                explanationEl.className = 'p-4 rounded-xl border-2 text-base font-bold bg-amber-50 border-amber-400 text-amber-950 block';
+            }
+
+            document.getElementById('quiz-score-live').innerText = `現在のスコア: ${quizScore * 25} 点`;
+            document.getElementById('quiz-next-btn').classList.remove('hidden');
+        }
+
+        function nextQuizQuestion() {
+            currentQuizIdx++;
+            if (currentQuizIdx < QUIZ_DATA.length) {
+                loadQuizQuestion();
+            } else {
+                showQuizResult();
+            }
+        }
+
+        function showQuizResult() {
+            document.getElementById('quiz-box').classList.add('hidden');
+            const resultBox = document.getElementById('quiz-result-box');
+            resultBox.classList.remove('hidden');
+
+            const finalScorePercent = (quizScore / QUIZ_DATA.length) * 100;
+            document.getElementById('quiz-final-score').innerText = `${QUIZ_DATA.length} 問中 ${quizScore} 問 正解！ (${finalScorePercent}点)`;
+
+            const msgEl = document.getElementById('quiz-feedback-msg');
+            if (finalScorePercent === 100) {
+                msgEl.innerText = "パーフェクト！著作権と産業財産権のルールを完璧にマスターしました！";
+            } else if (finalScorePercent >= 50) {
+                msgEl.innerText = "ナイスチャレンジ！解説を振り返れば知識がバッチリ定着します！";
+            } else {
+                msgEl.innerText = "最後まで挑戦できましたね！もう一度チャレンジして満点を目指そう！";
+            }
+
+            if (finalScorePercent >= 75 && typeof confetti === 'function') {
+                confetti({ particleCount: 100, spread: 70, origin: { y: 0.6 } });
+            }
+
+            renderResultChart(quizScore, QUIZ_DATA.length - quizScore);
+        }
+
+        function renderResultChart(correctCount, wrongCount) {
+            const ctxChart = document.getElementById('quiz-chart').getContext('2d');
+            if (quizChartInstance) quizChartInstance.destroy();
+
+            quizChartInstance = new Chart(ctxChart, {
+                type: 'doughnut',
+                data: {
+                    labels: ['正解', 'もう一度確認'],
+                    datasets: [{
+                        data: [correctCount, wrongCount],
+                        backgroundColor: ['#2563eb', '#cbd5e1'],
+                        borderWidth: 0
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            labels: { color: '#0f172a', font: { family: 'Noto Sans JP', weight: 'bold', size: 13 } }
+                        }
+                    }
+                }
+            });
+        }
+
+        function restartQuiz() {
+            currentQuizIdx = 0;
+            quizScore = 0;
+            document.getElementById('quiz-result-box').classList.add('hidden');
+            document.getElementById('quiz-box').classList.remove('hidden');
+            loadQuizQuestion();
+        }
+
+
+        // ---------- 8. Slide 13: セルフチェックリスト ----------
+        function toggleCheckItem(btn) {
+            const icon = btn.querySelector('.check-icon');
+            const isChecked = btn.classList.contains('border-emerald-500');
+            if (isChecked) {
+                btn.classList.remove('border-emerald-500', 'bg-emerald-50', 'text-emerald-950');
+                btn.classList.add('border-slate-300', 'bg-white', 'text-slate-800');
+                icon.className = 'fa-regular fa-square text-xl text-slate-400 check-icon';
+            } else {
+                btn.classList.remove('border-slate-300', 'bg-white', 'text-slate-800');
+                btn.classList.add('border-emerald-500', 'bg-emerald-50', 'text-emerald-950');
+                icon.className = 'fa-solid fa-square-check text-xl text-emerald-600 check-icon';
+            }
+        }
+
+
+        // ---------- 初期化処理 ----------
+        window.onload = function() {
+            loadOxCase();
+            loadQuizQuestion();
+            updateSlideUI();
+        };
+    </script>
+</body>
+</html>
